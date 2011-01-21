@@ -2,11 +2,58 @@
 
 DBIx::Custom is useful and easy DBI wrapper.
 
-=head2 Examples
+=head2 API reference
+
+L<DBIx::Custom API reference|http://search.cpan.org/~kimoto/DBIx-Custom/> - DBIx::Custom API reference
+
+=head2 GUIDE
+
+L<DBIx::Custom Guide|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod> - DBIx::Custom colmplete guide.
+
+=head2 EXAMPLES
+
+=head3 Limit clause
+    
+    # {limit COUNT OFFSET}
+    select * from book {limit 1 0};
+
+SQLite
+
+    $dbi->register_tag_processor(
+        limit => sub {
+            my ($count, $offset) = @_;
+            
+            my $s = '';
+            $s .= "limit $count";
+            $s .= " offset $offset" if defined $offset;
+            
+            return [$s, []];
+        }
+    );
+
+MySQL
+
+    $dbi->register_tag_processor(
+        limit => sub {
+            my ($count, $offset) = @_;
+            
+            my $s = '';
+            $offset = 0 unless defined $offset;
+            $s .= "limit $offset";
+            $s .= ", $count";
+            
+            return [$s, []];
+        }
+    );
+
 
 =head3 General
 
 =head3 MySQL
 
 =head3 SQLite
+
+=head2 Translation
+
+L<DBIx::Custom Guide Japanese|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide/Ja.pod> - DBIx::Custom::Guide Japanese translation
 
