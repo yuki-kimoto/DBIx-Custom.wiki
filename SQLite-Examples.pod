@@ -1,4 +1,4 @@
-=head1 Sqlite Examples
+=head1 SQLite Examples
 
 =head2 Filter to convert date or datetime to Time::Piece object
 
