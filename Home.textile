@@ -1,8 +1,5 @@
 h1. Welcome to DBIx::Custom wiki!
 
-* "CPAN":http://search.cpan.org/dist/Mojo/
-* "CPAN":http://search.cpan.org/~kimoto/DBIx-Custom/
-
 DBIx::Custom is useful and easy DBI wrapper.
 
 h2. API Reference
@@ -15,11 +12,11 @@ h2. Guide
 
 h2. Examples
 
-h3. [[General Examples|General Examples]]
+[[General Examples|General Examples]]
 
-h3. [[SQLite Examples|SQLite Examples]]
+[[SQLite Examples|SQLite Examples]]
 
-h3. [[MySQL Examples|MySQL Examples]]
+[[MySQL Examples|MySQL Examples]]
 
 h3. Limit clause
     
