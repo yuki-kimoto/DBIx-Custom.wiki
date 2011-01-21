@@ -14,14 +14,6 @@ h2. Examples
 
 * [[Tag|Tag Examples]] - Tag example
 
-
-* [[SQLite|SQLite Examples]] - SQLite Examples
-
-* [[MySQL|MySQL Examples]] - MySQL Examples
-
-
-* [[General|General Examples]] - General Examples
-
 h2. API Reference
 
 * "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
