@@ -1,5 +1,18 @@
 =head1 Filter Exmaples
 
+=head2 Register filter
+
+Register filter to use C<register_filter()>.
+
+    $dbi->register_filter(
+        tp_to_date => sub {
+            # ...
+        },
+        tp_to_datetime => sub {
+            # ...
+        }
+    );
+
 =head2 Convert DATE or DATETIME database format to Time::Piece object
 
 SQLite
