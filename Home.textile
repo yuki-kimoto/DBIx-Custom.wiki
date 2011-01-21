@@ -15,17 +15,11 @@ h2. Guide
 
 h2. Examples
 
-h3. General
+h3. [[General Examples|General Examples]]
 
-[[General|General examples]] - General examples
+h3. [[SQLite Examples|SQLite Examples]]
 
-h3. SQLite
-
-[[SQLite|SQLite Examples]] - SQLite examples
-
-h3. MySQL
-
-[[MySQL|MySQL Examples]] - MySQL examples
+h3. [[MySQL Examples|MySQL Examples]]
 
 h3. Limit clause
     
