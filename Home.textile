@@ -10,11 +10,11 @@ h2. Guide
 
 h2. Examples
 
-[[General Examples|General Examples]]
+[[General|General Examples]]
 
-[[SQLite Examples|SQLite Examples]]
+[[SQLite|SQLite Examples]]
 
-[[MySQL Examples|MySQL Examples]]
+[[MySQL|MySQL Examples]]
 
 h2. API Reference
 
