@@ -1,4 +1,4 @@
-=head1 Sqlite-Examples
+=head1 Sqlite Examples
 
 =head2 limit clause
 
