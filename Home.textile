@@ -1,18 +1,23 @@
-=head1 Welcome to DBIx::Custom wiki!
+h1. Welcome to DBIx::Custom wiki!
+
+* "CPAN":http://search.cpan.org/dist/Mojo/
+* "CPAN":http://search.cpan.org/~kimoto/DBIx-Custom/
 
 DBIx::Custom is useful and easy DBI wrapper.
 
-=head2 API reference
+h2. API reference
 
 L<DBIx::Custom API reference|http://search.cpan.org/~kimoto/DBIx-Custom/> - DBIx::Custom API reference
 
-=head2 GUIDE
+L<aaa|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guides/Ja.pod>
+
+h2. GUIDE
 
 L<DBIx::Custom Guide|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod> - DBIx::Custom colmplete guide.
 
-=head2 EXAMPLES
+h2. EXAMPLES
 
-=head3 Limit clause
+h3. Limit clause
     
     # {limit COUNT OFFSET}
     select * from book {limit 1 0};
@@ -47,13 +52,12 @@ MySQL
     );
 
 
-=head3 General
+h3. General
 
-=head3 MySQL
+h3. MySQL
 
-=head3 SQLite
+h3. SQLite
 
-=head2 Translation
+h2. Translation
 
 L<DBIx::Custom Guide Japanese|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide/Ja.pod> - DBIx::Custom::Guide Japanese translation
-
