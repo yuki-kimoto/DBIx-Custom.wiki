@@ -23,7 +23,7 @@ It is good to use same format as the following way.
     # {limit COUNT OFFSET}
     select * from book {limit 3 0};
 
-SQLite
+B<SQLite>
         limit => sub {
             my ($count, $offset) = @_;
             
@@ -38,7 +38,7 @@ This is expanded to the follwowing SQL.
 
     select * from book limit 3 offset 0
 
-MySQL
+B<MySQL>
         limit => sub {
             my ($count, $offset) = @_;
             
