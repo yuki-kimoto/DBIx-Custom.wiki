@@ -1,0 +1,3 @@
+=head1 Welcome to DBIx::Custom wiki!
+
+DBIx::Custom is useful and easy DBI wrapper.

@@ -1,1 +1,0 @@
-This is DBIx::Custom wiki. DBIx::Custom is useful and easy DBI wrapper.
