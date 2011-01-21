@@ -2,12 +2,13 @@
 
 =head2 limit clause
 
-h3. Limit clause
+Limit clause has different format every database system. 
+It is good to use same format as the following way.
     
     # {limit COUNT OFFSET}
     select * from book {limit 1 0};
 
-SQLite
+Register tag processor to use above limit clause.
 
     $dbi->register_tag_processor(
         limit => sub {
