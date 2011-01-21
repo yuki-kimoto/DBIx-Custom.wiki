@@ -5,15 +5,27 @@ h1. Welcome to DBIx::Custom wiki!
 
 DBIx::Custom is useful and easy DBI wrapper.
 
-h2. API reference
+h2. API Reference
 
 * "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
 
-h2. GUIDE
+h2. Guide
 
 * "DBIx::Custom Guide":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod - DBIx::Custom colmplete guide.
 
-h2. EXAMPLES
+h2. Examples
+
+h3. General
+
+[[General|General examples]] - General examples
+
+h3. SQLite
+
+[[SQLite|SQLite Examples]] - SQLite examples
+
+h3. MySQL
+
+[[MySQL|MySQL Examples]] - MySQL examples
 
 h3. Limit clause
     
@@ -49,12 +61,6 @@ MySQL
         }
     );
 
-
-h3. General
-
-h3. MySQL
-
-h3. SQLite
 
 h2. Translation
 
