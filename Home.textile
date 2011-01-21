@@ -17,12 +17,14 @@ h2. Examples
 * [[Limit clause]] - Limit clause
 
 
- 
-* [[General|General Examples]] - General Examples
+
 
 * [[SQLite|SQLite Examples]] - SQLite Examples
 
 * [[MySQL|MySQL Examples]] - MySQL Examples
+
+
+* [[General|General Examples]] - General Examples
 
 h2. API Reference
 
