@@ -15,6 +15,13 @@ Register filter to use C<register_filter()>.
 
 =head2 Convert DATE or DATETIME database format to Time::Piece object
 
+Time::Piece is standard date and time class.
+
+    use Time::Piece;
+
+The following filters are the ones to convert database DATE or DATETIME format
+to Time::Piece object
+
 SQLite
     
     # Time::Piece object to DATETIME format
