@@ -12,7 +12,7 @@ h2. Examples
 
 [[General|General Examples]] - General Examples
 
-[[SQLite|SQLite Examples]] - QLite Examples
+[[SQLite|SQLite Examples]] - SQLite Examples
 
 [[MySQL|MySQL Examples]] - MySQL Examples
 
