@@ -4,10 +4,6 @@ h2. DBIx::Custom
 
 * "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBIx::Custom is useful and easy DBI wrapper.
 
-h2. API Reference
-
-* "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
-
 h2. Guide
 
 * "DBIx::Custom Guide":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod - DBIx::Custom colmplete guide.
@@ -19,6 +15,10 @@ h2. Examples
 [[SQLite Examples|SQLite Examples]]
 
 [[MySQL Examples|MySQL Examples]]
+
+h2. API Reference
+
+* "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
 
 h3. Limit clause
     
