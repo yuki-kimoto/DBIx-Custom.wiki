@@ -7,13 +7,11 @@ DBIx::Custom is useful and easy DBI wrapper.
 
 h2. API reference
 
-L<DBIx::Custom API reference|http://search.cpan.org/~kimoto/DBIx-Custom/> - DBIx::Custom API reference
-
-L<aaa|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guides/Ja.pod>
+* "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
 
 h2. GUIDE
 
-L<DBIx::Custom Guide|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod> - DBIx::Custom colmplete guide.
+* "DBIx::Custom Guide":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod - DBIx::Custom colmplete guide.
 
 h2. EXAMPLES
 
@@ -60,4 +58,4 @@ h3. SQLite
 
 h2. Translation
 
-L<DBIx::Custom Guide Japanese|http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide/Ja.pod> - DBIx::Custom::Guide Japanese translation
+* "DBIx::Custom Guide Japanese":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide/Ja.pod - DBIx::Custom::Guide Japanese translation
