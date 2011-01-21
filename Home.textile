@@ -2,6 +2,8 @@ h1. Welcome to DBIx::Custom wiki!
 
 DBIx::Custom is useful and easy DBI wrapper.
 
+* "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBIx::Custom
+
 h2. API Reference
 
 * "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
