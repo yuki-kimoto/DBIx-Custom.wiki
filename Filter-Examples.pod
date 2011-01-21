@@ -1,47 +1,72 @@
 =head1 Filter Exmaples
 
-=head2 Convert date or datetime database format to Time::Piece object
+=head2 Convert DATE or DATETIME database format to Time::Piece object
 
 MySQL
 
     # Time::Piece object to DATETIME format
     tp_to_datetime => sub {
-        return shift->strftime('%Y-%m-%d %H:%M:%S');
+        my $tp = shift;
+
+        return '0000-00-00 00:00:00' unless $tp;
+        return $tp->strftime('%Y-%m-%d %H:%M:%S');
     }
     
     # Time::Piece object to DATE format
     tp_to_date => sub {
-        return shift->strftime('%Y-%m-%d');
+        my $date = shift;
+
+        return '0000-00-00' unless $tp;
+        return $tp->strftime('%Y-%m-%d');
     },
     
     # DATETIME to Time::Piece object
     datetime_to_tp => sub {
-        return Time::Piece->strptime(shift, '%Y-%m-%d %H:%M:%S');
+        my $datetime = shift;
+        
+        return unless $datetime;
+        return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S');
     }
     
     # DATE to Time::Piece object
     date_to_tp => sub {
-        return Time::Piece->strptime(shift, '%Y-%m-%d');
+        my $date = shift;
+
+        return unless $date;
+        return Time::Piece->strptime($date, '%Y-%m-%d');
     }
 
 SQLite
     
     # Time::Piece object to DATETIME format
     tp_to_datetime => sub {
-        return shift->strftime('%Y-%m-%d %H:%M:%S');
+        my $tp = shift;
+
+        return '0000-00-00 00:00:00' unless $tp;
+        return $tp->strftime('%Y-%m-%d %H:%M:%S');
     }
     
     # Time::Piece object to DATE format
     tp_to_date => sub {
-        return shift->strftime('%Y-%m-%d');
+        my $date = shift;
+
+        return '0000-00-00' unless $tp;
+        return $tp->strftime('%Y-%m-%d');
     },
     
     # DATETIME to Time::Piece object
     datetime_to_tp => sub {
-        return Time::Piece->strptime(shift, '%Y-%m-%d %H:%M:%S');
+        my $datetime = shift;
+        
+        return unless $datetime;
+        return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S');
     }
     
     # DATE to Time::Piece object
     date_to_tp => sub {
-        return Time::Piece->strptime(shift, '%Y-%m-%d');
+        my $date = shift;
+
+        return unless $date;
+        return Time::Piece->strptime($date, '%Y-%m-%d');
     }
+
