@@ -6,10 +6,10 @@ Limit clause has different format every database system.
 It is good to use same format as the following way.
     
     # {limit COUNT OFFSET}
-    select * from book {limit 1 0};
+    select * from book {limit 3 0};
 
     # Expanded to the following SQL
-    select * from book limit 0, 1;
+    select * from book limit 0, 3;
 
 Register tag processor to use above limit clause.
 
