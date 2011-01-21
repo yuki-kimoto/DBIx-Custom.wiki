@@ -10,50 +10,15 @@ h2. Guide
 
 h2. Examples
 
-[[General|General Examples]]
+[[General|General Examples]] - General Examples
 
-[[SQLite|SQLite Examples]]
+[[SQLite|SQLite Examples]] - QLite Examples
 
-[[MySQL|MySQL Examples]]
+[[MySQL|MySQL Examples]] - MySQL Examples
 
 h2. API Reference
 
 * "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
-
-h3. Limit clause
-    
-    # {limit COUNT OFFSET}
-    select * from book {limit 1 0};
-
-SQLite
-
-    $dbi->register_tag_processor(
-        limit => sub {
-            my ($count, $offset) = @_;
-            
-            my $s = '';
-            $s .= "limit $count";
-            $s .= " offset $offset" if defined $offset;
-            
-            return [$s, []];
-        }
-    );
-
-MySQL
-
-    $dbi->register_tag_processor(
-        limit => sub {
-            my ($count, $offset) = @_;
-            
-            my $s = '';
-            $offset = 0 unless defined $offset;
-            $s .= "limit $offset";
-            $s .= ", $count";
-            
-            return [$s, []];
-        }
-    );
-
 
 h2. Translation
 
