@@ -10,11 +10,19 @@ h2. Guide
 
 h2. Examples
 
-[[General|General Examples]] - General Examples
+* [[Filter]] - Filter examples
 
-[[SQLite|SQLite Examples]] - SQLite Examples
+* [[Tag]] - Tag example
 
-[[MySQL|MySQL Examples]] - MySQL Examples
+* [[Limit clause]] - Limit clause
+
+
+ 
+* [[General|General Examples]] - General Examples
+
+* [[SQLite|SQLite Examples]] - SQLite Examples
+
+* [[MySQL|MySQL Examples]] - MySQL Examples
 
 h2. API Reference
 
