@@ -10,7 +10,7 @@ h2. Guide
 
 h2. Examples
 
-* [[Filter|Filter Exmaples]] - Filter examples
+* [[Filter|Filter Examples]] - Filter examples
 
 * [[Tag|Tag Examples]] - Tag example
 
