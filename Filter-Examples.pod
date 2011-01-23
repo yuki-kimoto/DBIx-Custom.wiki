@@ -1,4 +1,4 @@
-=head1 Filter Exmaples
+=head1 Filter Examples
 
 =head2 Register filter
 
