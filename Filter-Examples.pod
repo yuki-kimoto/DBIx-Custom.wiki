@@ -44,7 +44,7 @@ SQLite
     datetime_to_tp => sub {
         my $datetime = shift;
         
-        return unless $datetime;
+        return if $datetime eq '0000-00-00 00:00:00';
         return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S');
     },
     
@@ -52,7 +52,7 @@ SQLite
     date_to_tp => sub {
         my $date = shift;
 
-        return unless $date;
+        return if $date eq '0000-00-00';
         return Time::Piece->strptime($date, '%Y-%m-%d');
     },
 
@@ -78,7 +78,7 @@ MySQL
     datetime_to_tp => sub {
         my $datetime = shift;
         
-        return unless $datetime;
+        return if $datetime eq '0000-00-00 00:00:00';
         return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S');
     },
     
@@ -86,6 +86,6 @@ MySQL
     date_to_tp => sub {
         my $date = shift;
 
-        return unless $date;
+        return if $date eq '0000-00-00';
         return Time::Piece->strptime($date, '%Y-%m-%d');
     },
