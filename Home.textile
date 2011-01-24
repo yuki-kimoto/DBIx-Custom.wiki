@@ -14,7 +14,7 @@ h2. Examples
 
 * [[Tag|Tag Examples]] - Tag example
 
-* Useful modules
+* Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
 
 h2. API Reference
