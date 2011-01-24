@@ -14,8 +14,8 @@ h2. Examples
 
 * [[Tag|Tag Examples]] - Tag example
 
-* Variouse - Variouse example
-** [[with DBIx::TransactionManager]] - DBIx::Custom with DBIx::TransactionManager
+* Variouse examples
+** [[With DBIx::TransactionManager]] - DBIx::Custom with DBIx::TransactionManager
 
 h2. API Reference
 
