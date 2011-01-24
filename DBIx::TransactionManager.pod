@@ -35,3 +35,11 @@ or do the following using inheritance.
         return $self->{_transaction_manager}->txn_scope;
     }
 
+do C<txn_scope>
+
+    my $txn = $dbi->txn_scope;
+
+    # ...
+
+    $txn->commit;
+
