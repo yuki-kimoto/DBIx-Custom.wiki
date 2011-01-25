@@ -1,0 +1,30 @@
+=head2 Extend DBIx::Custom and create user class
+
+Do this.
+
+    package MyDBI;
+
+    use base 'DBIx::Custom';
+
+    sub connect {
+        my $self = shift->SUPER::new(@_);
+        
+        # Set dbi_option
+        $self->dbi_option->{mysql_enable_utf8} = 1;
+
+        # Connect
+        $self->connect;
+
+        # Do something
+        $self->register_filter(...);
+        $self->apply_filter(...);
+        $self->register_tag(...);
+        $self->base_table->method(
+            ... => sub { ... }
+        )
+        $self->table('book')->method(
+            ... => sub { ... }
+        )
+
+        return $self;
+    }
