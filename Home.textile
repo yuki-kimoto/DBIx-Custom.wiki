@@ -13,7 +13,7 @@ h2. Examples
 * Filter examples
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
-* Tag example
+* Tag examples
 ** [[limit|Tag limit]] - Tag for SQL LIMIT clause 
 
 * Useful related modules
