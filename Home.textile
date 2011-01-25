@@ -13,7 +13,8 @@ h2. Examples
 * Filter examples
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
-* [[Tag|Tag Examples]] - Tag example
+* Tag example
+** [[limit|Tag limit]] - Tag for SQL LIMIT clause 
 
 * Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
