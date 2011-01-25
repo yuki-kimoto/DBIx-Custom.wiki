@@ -35,12 +35,12 @@ This is very fast and easy.
     my $offset = ($page - 1) * $count;
 
     my $result = $dbi->select(
-        table => 'book'
+        table  => 'book'
         column => ['SQL_CALC_FOUND_ROWS'],
         append => "{limit $count $offset}"
     );
 
-    my $total  = $dbi->execute('SELECT FOUND_ROWS()')->fetch_first->[0];
+    my $total = $dbi->execute('SELECT FOUND_ROWS()')->fetch_first->[0];
     my $pager = Data::Page->new($total, $count, $page);
     
     my $previous_page = $pager->previous_page;
