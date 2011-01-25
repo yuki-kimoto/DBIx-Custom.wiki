@@ -6,7 +6,7 @@ Get various page information.
 
 The following one is generally usage of Data::Page and limit cluase. 
 
-    my $total  = $dbi->count(table => 'book');
+    my $total  = $dbi->select(table => 'book', column => ['count(*)']);
     my $count  = 50;
     my $page   = 3;
     my $offset = ($page - 1) * $count;
