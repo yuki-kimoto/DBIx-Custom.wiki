@@ -1,0 +1,7 @@
+=head2 count()
+
+Count rows.
+
+    count => sub {
+        return shift->select(column => ['count(*)'], @_)->fetch_first->[0];
+    }
