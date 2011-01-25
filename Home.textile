@@ -10,19 +10,19 @@ h2. Guide
 
 h2. Examples
 
-* General topic
+* *General topic*
 ** [[Inheritance]] - Extend DBIx::Custom and create user class.
 
-* Filter examples
+* *Filter examples*
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
-* Tag examples
+* *Tag examples*
 ** [[limit|Tag limit]] - limit tag
 
-* Method examples
+* *Method examples*
 ** [[count()|Method count]] - count rows
 
-* Useful related modules
+* *Useful related modules*
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
 ** [[Mojolicious::Lite]] - Web framework Mojolicious::Lite
