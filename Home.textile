@@ -10,7 +10,7 @@ h2. Guide
 
 h2. Examples
 
-*General topic
+* General topic
 ** [[Inheritance]] - Extend DBIx::Custom and create user class.
 
 * Filter examples
