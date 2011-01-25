@@ -1,4 +1,4 @@
-=head1 Convert database DATE or DATETIME format to Time::Piece object
+=head2 Convert database DATE or DATETIME format to Time::Piece object
 
 Time::Piece is standard date and time class.
 
