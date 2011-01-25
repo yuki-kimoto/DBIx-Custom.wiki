@@ -14,7 +14,7 @@ If you want to this module with DBIx::Custom, do the following using inheritance
     );
     sub txn_scope { shift->txn_manager->txn_scope }
 
-do C<txn_scope>
+use C<txn_scope()>
 
     my $txn = $dbi->txn_scope;
 
