@@ -9,6 +9,7 @@ If you want to this module with DBIx::Custom, do the following using inheritance
     __PACKAGE__->attr(
         txn_manager => sub {
             require DBIx::TransactionManager;
+            push our @CARP_NOT, 'DBIx::TransactionManager';
             DBIx::TransactionManager->new(shift->dbh)
         }
     );
