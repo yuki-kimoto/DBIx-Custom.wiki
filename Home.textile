@@ -10,6 +10,9 @@ h2. Guide
 
 h2. Examples
 
+*General topic
+** [[Inheritance]] - Extend DBIx::Custom and create user class.
+
 * Filter examples
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
