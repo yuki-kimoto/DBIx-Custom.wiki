@@ -27,7 +27,7 @@ In many database system, you can get count of row in case limit clause isn't spe
 
 B<MySQL>
 
-In MySQL, use SQL_CALC_FOUND_ROWS and FOUND_ROWS() on this purpose.
+In MySQL, use SQL_CALC_FOUND_ROWS and FOUND_ROWS() for this purpose.
 This is very fast and easy.
 
     my $count  = 50;
