@@ -1,4 +1,4 @@
-=head2 from/to Time::Piece object
+=head2 from|to Time::Piece object
 
 Time::Piece is standard date and time class.
 
