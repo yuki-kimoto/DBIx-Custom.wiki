@@ -36,7 +36,7 @@ This is very fast and easy.
 
     my $result = $dbi->select(
         table  => 'book'
-        column => ['SQL_CALC_FOUND_ROWS'],
+        column => ['SQL_CALC_FOUND_ROWS *'],
         append => "{limit $count $offset}"
     );
 
@@ -46,6 +46,7 @@ This is very fast and easy.
     my $previous_page = $pager->previous_page;
     my $next_page     = $pager->next_page;
 
-Note that if column name is specify, comma after SQL_CALC_FOUND_ROWS isn't needed.
-
+Note that if betweeen SQL_CALC_FOUND_ROWS and column name, comma  isn't needed.
+    
+    select SQL_CALC_FOUND_ROWS * from book;
     select SQL_CALC_FOUND_ROWS title, author from book;
