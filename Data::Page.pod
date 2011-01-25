@@ -4,6 +4,8 @@ Data::Page is page manager. Page information is offten needed.
 If you pass only total page count, page count per page, and page posision,
 Get various page information.
 
+The following one is generally usage of Data::Page and limit cluase. 
+
     my $total  = $dbi->count(table => 'book');
     my $count  = 50;
     my $page   = 3;
