@@ -1,20 +1,3 @@
-=head1 Tag Examples
-
-=head2 Register tag processor
-
-Register tag processor to use C<register_tag_processor()>.
-
-    $dbi->register_tag_processor(
-        limit => sub {
-            # ...
-            return [$sql, $columns];
-        }
-    );
-
-Use tag.
-
-    select * from book {limit 3 0};
-
 =head2 limit clause
 
 Limit clause has different format every database system. 
