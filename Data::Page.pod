@@ -20,3 +20,25 @@ The following one is generally usage of Data::Page and limit cluase.
     
     my $previous_page = $pager->previous_page;
     my $next_page     = $pager->next_page;
+
+In many database system, you can get count of row in case limit clause isn't specified.
+
+B<MySQL>
+
+In MySQL, use SQL_CALC_FOUND_ROWS and FOUND_ROWS() on this purpose.
+
+    my $count  = 50;
+    my $page   = 3;
+    my $offset = ($page - 1) * $count;
+
+    my $result = $dbi->select(
+        table => 'book'
+        column => ['SQL_CALC_FOUND_ROWS'],
+        append => "{limit $count $offset}"
+    );
+
+    my $total  = $dbi->execute('SELECT FOUND_ROWS()')->fetch_first->[0];
+    my $pager = Data::Page->new($total, $count, $page);
+    
+    my $previous_page = $pager->previous_page;
+    my $next_page     = $pager->next_page;
