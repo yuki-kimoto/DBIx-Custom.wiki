@@ -21,6 +21,8 @@ The following one is generally usage of Data::Page and limit cluase.
     my $previous_page = $pager->previous_page;
     my $next_page     = $pager->next_page;
 
+=head2 Database system specific tequnique
+
 In many database system, you can get count of row in case limit clause isn't specified.
 
 B<MySQL>
