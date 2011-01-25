@@ -17,7 +17,7 @@ h2. Examples
 ** [[limit|Tag limit]] - limit tag
 
 * Method examples
-** [[count|Method count]] - count()
+** [[count()|Method count]] - count rows
 
 * Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
