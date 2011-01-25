@@ -16,6 +16,7 @@ h2. Examples
 
 * Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
+** [[Data::Page]] - Page manager
 
 h2. API Reference
 
