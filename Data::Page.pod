@@ -1,0 +1,20 @@
+=head1 Data::Page
+
+Data::Page is page manager. Page information is offten needed.
+If you pass only total page count, page count per page, and page posision,
+Get various page information.
+
+    my $total  = $dbi->count(table => 'book');
+    my $count  = 50;
+    my $page   = 3;
+    my $offset = ($page - 1) * $count;
+
+    my $result = $dbi->select(
+        table => 'book'
+        append => "{limit $count $offset}"
+    );
+
+    my $pager = Data::Page->new($total, $count, $page);
+    
+    my $previous_page = $pager->previous_page;
+    my $next_page     = $pager->next_page;
