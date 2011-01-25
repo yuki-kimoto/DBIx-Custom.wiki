@@ -19,6 +19,7 @@ h2. Examples
 * Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
+** [[Mojolicious::Lite] - Web framework Mojolicious::Lite
 
 h2. API Reference
 
