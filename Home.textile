@@ -16,6 +16,9 @@ h2. Examples
 * Tag examples
 ** [[limit|Tag limit]] - limit tag
 
+* Method examples
+** [[count|Method count]] - count()
+
 * Useful related modules
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
