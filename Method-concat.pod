@@ -1,0 +1,17 @@
+=head2 Concatrate table and column name
+
+    sub concat {
+        my $self = shift;
+        my $source = ref $_[0] eq 'HASH' ? $_[0] : {@_};
+        my $table = (keys %$source)[0];
+        my $param = $source->{$table};
+        
+        # concat table name and column
+        my $p = {};
+        foreach my $column (keys %$param) {
+            $p->{"$table.$column"} = $param->{$column};
+        }
+        
+        return %$p;
+    }
+
