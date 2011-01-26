@@ -1,4 +1,6 @@
-=head2 concatenate table and column name
+=head2 Concatenate table and column name
+
+Concatenate table and column name
 
     sub concat {
         my $self = shift;
@@ -15,3 +17,10 @@
         return %$p;
     }
 
+Following hash reference
+
+    {book => {title => 'Perl', author => 'Ken'}}
+
+is converted to
+
+    ('book.title' => 'Perl', 'book.author' => 'Ken')
