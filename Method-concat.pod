@@ -1,4 +1,4 @@
-=head2 Concatrate table and column name
+=head2 concatenate table and column name
 
     sub concat {
         my $self = shift;
