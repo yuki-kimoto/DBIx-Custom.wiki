@@ -21,6 +21,7 @@ h2. Examples
 
 * *Method examples*
 ** [[count()|Method count]] - count rows
+** [[concat()|Method concat]] - concatenate table and column name
 
 * *Useful related modules*
 ** [[DBIx::TransactionManager]] - Transaction manager
