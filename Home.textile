@@ -12,7 +12,7 @@ h2. Examples
 
 * *General topic*
 ** [[Inheritance]] - Extend DBIx::Custom and create user class.
-** [[Null manipulation]] - The way to embed value to Null allowed column 
+** [[Null allowed column]] - The way to embed value to Null allowed column 
 
 * *Filter examples*
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
