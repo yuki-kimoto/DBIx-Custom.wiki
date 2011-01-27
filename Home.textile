@@ -1,4 +1,4 @@
-h1. Welcome to DBIx::Custom wiki!
+h1. DBIx::Custom Wiki - Contain many examples
 
 h2. DBIx::Custom
 
