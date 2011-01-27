@@ -1,4 +1,4 @@
-=head2 The way to embed value to Null allowed column
+=head2 Null allowed column manipulation
 
 You must enable NOT NULL constraint to every column if you can create table by yourself.
 But if you can't create table, there maybe null allowed column.
