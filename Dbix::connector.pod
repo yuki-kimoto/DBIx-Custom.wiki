@@ -1,4 +1,4 @@
-=head1 DBIx::connector
+=head1 DBIx::Connector
 
 If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty, you can use database connection manager such as L<DBIx::Connector>.
 
