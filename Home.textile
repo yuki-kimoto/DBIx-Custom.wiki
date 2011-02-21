@@ -29,7 +29,7 @@ h2. Examples
 ** [[Data::Page]] - Page manager
 ** [[Mojolicious::Lite]] - Web framework Mojolicious::Lite
 ** [[Mojolicious]] - Web framework Mojolicious
-** [[DBIx::Connector]] - Database connection manager in prefork environment.
+** [[DBIx::Connector]] - Database connection manager.
 
 h2. API Reference
 
