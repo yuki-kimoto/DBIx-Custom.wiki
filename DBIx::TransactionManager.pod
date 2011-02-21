@@ -12,7 +12,7 @@ If you want to this module with DBIx::Custom, do the following using inheritance
             DBIx::TransactionManager->new(shift->dbh)
         }
     );
-    sub txn_scope 
+    sub txn_scope {
         my $self = shift;
         $self->txn_manager->{dbh} = $self->dbh;
         $self->txn_manager->txn_scope;
@@ -25,4 +25,3 @@ use C<txn_scope()>
     # ...
 
     $txn->commit;
-
