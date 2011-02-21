@@ -25,11 +25,11 @@ h2. Examples
 ** [[concat()|Method concat]] - concatenate table and column name
 
 * *Useful related modules*
-** [[Mojolicious]]
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
-** [[DBIx::Connector]] - Database connection manager in prefork environment.
 ** [[Mojolicious::Lite]] - Web framework Mojolicious::Lite
+** [[Mojolicious]]
+** [[DBIx::Connector]] - Database connection manager in prefork environment.
 
 h2. API Reference
 
