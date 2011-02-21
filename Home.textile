@@ -25,6 +25,7 @@ h2. Examples
 ** [[concat()|Method concat]] - concatenate table and column name
 
 * *Useful related modules*
+** [[Mojolicious]]
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
 ** [[DBIx::Connector]] - Database connection manager in prefork environment.
