@@ -1,0 +1,41 @@
+=head1 Mojolicious
+
+Iy you use Mojolicious with DBIx::Custom, it is good to create DBIx::Custom object in has() function,
+because in application deployment hypnotoad preforking web server can work.
+NOTE that you must not call dbi() method in starup().
+
+    package MyApp;
+
+    use Mojo::Base 'Mojolicious';
+
+    use DBIx::Custom;
+
+    has dbi => sub {
+        my $dbi = DBIx::Custom->connect(...);
+        return $dbi;
+    };
+    
+    sub startup {
+        my $self = shift;
+
+        ### YOU MUST NOT CALL dbi() method in starup().
+    }
+
+The following example is bad. This don't work on preforking server.
+
+    ##### BAD EXAMPLE #####
+    package MyApp;
+
+    use Mojo::Base 'Mojolicious';
+
+    use DBIx::Custom;
+
+    has 'dbi';
+    
+    sub startup {
+        my $self = shift;
+
+        my $dbi = DBIx::Custom->connect(...);
+
+        $self->dbi($dbi);
+    }
