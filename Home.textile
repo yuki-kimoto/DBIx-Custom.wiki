@@ -28,7 +28,7 @@ h2. Examples
 ** [[DBIx::TransactionManager]] - Transaction manager
 ** [[Data::Page]] - Page manager
 ** [[Mojolicious::Lite]] - Web framework Mojolicious::Lite
-** [[Mojolicious]]
+** [[Mojolicious]] - Web framework Mojolicious
 ** [[DBIx::Connector]] - Database connection manager in prefork environment.
 
 h2. API Reference
