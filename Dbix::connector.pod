@@ -1,6 +1,6 @@
 =head1 DBIx::connector
 
-If you want to use DBIx::Custom in prefork enviromnet, you must use database connection manager such as L<DBIx::Connector>.
+If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty, you can use database connection manager such as L<DBIx::Connector>.
 
 You can define the following class extending L<DBI> to use L<DBIx::Connector>.
 
