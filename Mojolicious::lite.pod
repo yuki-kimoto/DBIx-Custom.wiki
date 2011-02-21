@@ -1,0 +1,39 @@
+=head1 Mojolicious::Lite
+
+Iy you use Mojolicious::Lite with DBIx::Custom, it is good to create DBIx::Custom object in attr() method,
+because in application deployment hypnotoad preforking web server can work. 
+
+
+    use Mojolicious::Lite
+    use DBIx::Custom;
+
+    app->attr(
+        dbi => sub {
+            my $dbi = DBIx::Custom->connect(...);
+            return $dbi;
+        }
+    );
+
+    get '/foo' => sub {
+        my $self = shift;
+        $self->dbi->select(...);
+        $self->render;
+    };
+
+    app->start;
+
+The following example is bad. This don't work on preforking server.
+
+    ##### BAD EXAMPLE #####
+    use Mojolicious::Lite
+    use DBIx::Custom;
+
+    my $dbi = DBIx::Custom->connect(...);
+
+    get '/foo' => sub {
+        my $self = shift;
+        $dbi->select(...);
+        $self->render;
+    };
+
+    app->start;
