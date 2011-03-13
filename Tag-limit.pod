@@ -37,4 +37,4 @@ B<MySQL>
 
 This is expanded to the follwowing SQL.
 
-    select * from book {limit 0 3};
+    select * from book limit 0 3;
