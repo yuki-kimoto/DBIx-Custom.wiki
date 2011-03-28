@@ -49,7 +49,8 @@ MySQL
     tp_to_datetime => sub {
         my $tp = shift;
         
-        return '0000-00-00 00:00:00' unless $tp;
+        return '0000-00-00 00:00:00' unless defined $tp;
+        return $tp unless ref $tp;
         return $tp->strftime('%Y-%m-%d %H:%M:%S');
     },
 
@@ -57,6 +58,7 @@ MySQL
     datetime_to_tp => sub {
         my $datetime = shift;
         
+        return if defined $datetime;
         return if $datetime eq '0000-00-00 00:00:00';
         return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')
     },
@@ -65,7 +67,8 @@ MySQL
     tp_to_date => sub {
         my $tp = shift;
         
-        return '0000-00-00' unless $tp;
+        return '0000-00-00' unless defined $tp;
+        return $tp unless ref $tp;
         return $tp->strftime('%Y-%m-%d');
     },
 
@@ -73,6 +76,7 @@ MySQL
     date_to_tp => sub {
        my $date = shift;
        
+       return unless defined $date;
        return if $date eq '0000-00-00';
        return Time::Piece->strptime($date, '%Y-%m-%d');
     },
