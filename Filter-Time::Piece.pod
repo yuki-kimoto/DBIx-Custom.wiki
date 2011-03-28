@@ -20,10 +20,14 @@ SQLite
 
     # database DATETIME format to Time::Piece object
     datetime_to_tp => sub {
+        require Time::Piece;
+        
         my $datetime = shift;
         
         return unless $datetime;
-        return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')
+        return Time::Piece->localtime(
+            Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')->epoch
+        )
     },
 
     # Time::Piece object to database DATE format
@@ -37,11 +41,16 @@ SQLite
 
     # database DATE format to Time::Piece object
     date_to_tp => sub {
+       require Time::Piece;
+       
        my $date = shift;
        
        return unless $date;
-       return Time::Piece->strptime($date, '%Y-%m-%d');
+       return Time::Piece->localtime(
+           Time::Piece->strptime($date, '%Y-%m-%d')->epoch
+       );
     },
+
 
 MySQL
 
@@ -56,11 +65,15 @@ MySQL
 
     # database DATETIME format to Time::Piece object
     datetime_to_tp => sub {
+        require Time::Piece;
+    
         my $datetime = shift;
         
-        return if defined $datetime;
+        return unless defined $datetime;
         return if $datetime eq '0000-00-00 00:00:00';
-        return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')
+        return Time::Piece->localtime(
+            Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')
+        );
     },
 
     # Time::Piece object to database DATE format
@@ -74,9 +87,13 @@ MySQL
 
     # database DATE format to Time::Piece object
     date_to_tp => sub {
-       my $date = shift;
+        require Time::Piece;
+
+        my $date = shift;
        
-       return unless defined $date;
-       return if $date eq '0000-00-00';
-       return Time::Piece->strptime($date, '%Y-%m-%d');
+        return unless defined $date;
+        return if $date eq '0000-00-00';
+        return Time::Piece->localtime(
+            Time::Piece->strptime($date, '%Y-%m-%d')
+        );
     },
