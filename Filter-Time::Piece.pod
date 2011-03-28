@@ -8,12 +8,13 @@ The following filters are the ones to convert database DATE or DATETIME format
 to Time::Piece object
 
 SQLite
-    
+
     # Time::Piece object to database DATETIME format
     tp_to_datetime => sub {
         my $tp = shift;
         
-        return '0000-00-00 00:00:00' unless $tp;
+        return '' unless defined $tp;
+        return $tp unless ref $tp;
         return $tp->strftime('%Y-%m-%d %H:%M:%S');
     },
 
@@ -21,7 +22,7 @@ SQLite
     datetime_to_tp => sub {
         my $datetime = shift;
         
-        return if $datetime eq '0000-00-00 00:00:00';
+        return unless $datetime;
         return Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S')
     },
 
@@ -29,7 +30,8 @@ SQLite
     tp_to_date => sub {
         my $tp = shift;
         
-        return '0000-00-00' unless $tp;
+        return '' unless $tp;
+        return $tp unless ref $tp;
         return $tp->strftime('%Y-%m-%d');
     },
 
@@ -37,7 +39,7 @@ SQLite
     date_to_tp => sub {
        my $date = shift;
        
-       return if $date eq '0000-00-00';
+       return unless $date;
        return Time::Piece->strptime($date, '%Y-%m-%d');
     },
 
