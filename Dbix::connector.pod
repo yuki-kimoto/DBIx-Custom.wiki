@@ -2,34 +2,51 @@
 
 If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty, you can use database connection manager such as L<DBIx::Connector>.
 
-You can define the following class extending L<DBI> to use L<DBIx::Connector>.
+    my $connector = DBIx::Connector->new(
+        "dbi:mysql:database=$database",
+        $user,
+        $password,
+        {
+            %{DBIx::Custom->new->default_dbi_option},
+            mysql_enable_utf8 => 1
+        }
+    );
 
-     package MyDBI;
-     
-     use base 'DBIx::Custom';
-     
-     use DBIx::Connector;
-     
-     __PACKAGE__->attr(connection_manager => sub {
-         my $self = shift;
-         
-         my $cm = DBIx::Connector->new(
-             $self->data_source,
-             $self->user,
-             $self->password,
-             {
-                 %{$self->default_dbi_option},
-                 %{$self->dbi_option}
-             }
-         );
-         
-         return $cm
-     });
-     
-     sub dbh { shift->connection_manager->dbh }
-     
-     sub connect {
-         my $self = shift->SUPER::new(@_);
-         
-         return $self;
-     }
+    my $dbi = DBIx::Custom->connect(connector => $connector);
+
+Default L<DBI> option and your dbi option is passed to connection manager.
+
+You can also create class extending L<DBIx::Custom>.
+
+    package MyDBI;
+
+    use base 'DBIx::Custom';
+
+    use DBIx::Connector;
+
+    sub connect {
+        my $self = shift->SUPER::new(@_);
+
+        $self->dbi_option->{mysql_enable_utf8} = 1;
+        
+        # Connector
+        my $connector = DBIx::Connector->new(
+           $self->data_source,
+           $self->user,
+           $self->password,
+           {
+               %{$self->default_dbi_option},
+               %{$self->dbi_option}
+           }
+        );
+        $self->connector($connector);
+        
+        # Connect
+        $self->dbh;
+
+        # Do something
+
+        return $self;
+    }
+
+
