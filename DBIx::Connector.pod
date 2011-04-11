@@ -1,5 +1,7 @@
 =head1 DBIx::Connector
 
+=head2 Connection management
+
 If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty, you can use database connection manager such as L<DBIx::Connector>.
 
     my $connector = DBIx::Connector->new(
@@ -48,5 +50,33 @@ You can also create class extending L<DBIx::Custom>.
 
         return $self;
     }
+
+=head2 Transaction management
+
+use C<txn()> of L<DBIx::Connector>.
+
+    # Connection manager
+    my $connector = DBIx::Connector->new(
+        "dbi:mysql:database=$database",
+        $user,
+        $password,
+        DBIx::Custom->new->default_dbi_option
+    );
+
+    # Create a DBIx::Custom object with connector
+    my $dbi = DBIx::Custom->connect(connector => $connector);
+
+    # Transaction success (commit)
+    $dbi->connector->txn(sub {
+        $dbi->insert(table => 'table1', param => {key1 => 1, key2 => 2});
+        $dbi->insert(table => 'table1', param => {key1 => 3, key2 => 4});
+    });
+
+    # Transaction failed (rollback)
+    $dbi->connector->txn(sub {
+        $dbi->insert(table => 'table1', param => {key1 => 1, key2 => 2});
+        die "Error";
+        $dbi->insert(table => 'table1', param => {key1 => 3, key2 => 4});
+    });
 
 
