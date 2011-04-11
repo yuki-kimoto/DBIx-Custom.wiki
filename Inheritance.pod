@@ -28,3 +28,77 @@ Do this.
 
         return $self;
     }
+
+=head2 MySQL Example
+
+    package DBIx::Custom::MySQL;
+
+    use strict;
+    use warnings;
+
+    use base 'DBIx::Custom';
+
+    __PACKAGE__->attr([qw/database host port/]);
+
+    sub connect {
+        my $proto = shift;
+        
+        # Create a new object
+        my $self = ref $proto ? $proto : $proto->new(@_);
+        
+        # Data source
+        if (!$self->data_source) {
+            my $database = $self->database;
+            my $host     = $self->host;
+            my $port     = $self->port;
+            my $data_source = "dbi:mysql:";
+            $data_source .= "database=$database;" if $database;
+            $data_source .= "host=$host;"         if $host;
+            $data_source .= "port=$port;"         if $port;
+            $self->data_source($data_source);
+        }
+        
+        return $self->SUPER::connect;
+    }
+
+    1;
+
+=head2 SQLite Example
+
+    package DBIx::Custom::SQLite;
+
+    use strict;
+    use warnings;
+
+    use base 'DBIx::Custom';
+
+    __PACKAGE__->attr('database');
+
+    sub connect {
+        my $proto = shift;
+        
+        # Create a new object
+        my $self = ref $proto ? $proto : $proto->new(@_);
+        
+        # Data source
+        my $database = $self->database;
+        if (!$self->data_source && $database) {
+            $self->data_source("dbi:SQLite:dbname=$database")
+        }
+        
+        return $self->SUPER::connect;
+    }
+
+    sub connect_memory {
+        my $self = shift->new(@_);
+        
+        # Data source
+        $self->data_source('dbi:SQLite:dbname=:memory:');
+        
+        # Connect to database
+        $self->connect;
+        
+        return $self;
+    }
+
+    1;
