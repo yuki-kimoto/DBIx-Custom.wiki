@@ -9,7 +9,7 @@ If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty,
         $user,
         $password,
         {
-            %{DBIx::Custom->new->default_dbi_option},
+            %{DBIx::Custom->new->default_option},
             mysql_enable_utf8 => 1
         }
     );
@@ -29,7 +29,7 @@ You can also create class extending L<DBIx::Custom>.
     sub connect {
         my $self = shift->SUPER::new(@_);
 
-        $self->dbi_option->{mysql_enable_utf8} = 1;
+        $self->option->{mysql_enable_utf8} = 1;
         
         # Connector
         my $connector = DBIx::Connector->new(
@@ -37,8 +37,8 @@ You can also create class extending L<DBIx::Custom>.
            $self->user,
            $self->password,
            {
-               %{$self->default_dbi_option},
-               %{$self->dbi_option}
+               %{$self->default_option},
+               %{$self->option}
            }
         );
         $self->connector($connector);
@@ -60,7 +60,7 @@ use C<txn()> of L<DBIx::Connector>.
         "dbi:mysql:database=$database",
         $user,
         $password,
-        DBIx::Custom->new->default_dbi_option
+        DBIx::Custom->new->default_option
     );
 
     # Create a DBIx::Custom object with connector
