@@ -5,13 +5,12 @@ because in application deployment hypnotoad preforking web server can work.
 NOTE that you must not call dbi() method in starup().
 
     package MyApp;
-
     use Mojo::Base 'Mojolicious';
 
     use DBIx::Custom;
 
     has dbi => sub {
-        my $dbi = DBIx::Custom->connect(...);
+        my $dbi = DBIx::Custom->connect(dsn => "...");
         return $dbi;
     };
     
@@ -25,7 +24,6 @@ The following example is bad. This don't work on preforking server.
 
     ##### BAD EXAMPLE #####
     package MyApp;
-
     use Mojo::Base 'Mojolicious';
 
     use DBIx::Custom;
@@ -35,7 +33,26 @@ The following example is bad. This don't work on preforking server.
     sub startup {
         my $self = shift;
 
-        my $dbi = DBIx::Custom->connect(...);
+        my $dbi = DBIx::Custom->connect(dsn => "...");
+
+        $self->dbi($dbi);
+    }
+
+The best way is using DBIx::Connector. DBIx::Custom support DBIx::Connector transparently if it is installed and connector is set to 1.
+
+The following example work well on hypnotoad preforking server.
+
+    package MyApp;
+    use Mojo::Base 'Mojolicious';
+
+    use DBIx::Custom;
+
+    has 'dbi';
+    
+    sub startup {
+        my $self = shift;
+
+        my $dbi = DBIx::Custom->connect(dsn => "...", connector => 1);
 
         $self->dbi($dbi);
     }
