@@ -9,7 +9,7 @@ because in application deployment hypnotoad preforking web server can work.
 
     app->attr(
         dbi => sub {
-            my $dbi = DBIx::Custom->connect(...);
+            my $dbi = DBIx::Custom->connect(dsn => "...");
             return $dbi;
         }
     );
@@ -22,13 +22,31 @@ because in application deployment hypnotoad preforking web server can work.
 
     app->start;
 
-The following example is bad. This don't work on preforking server.
+The following example is bad. This don't work on hypnotoad preforking server.
 
     ##### BAD EXAMPLE #####
     use Mojolicious::Lite
     use DBIx::Custom;
 
-    my $dbi = DBIx::Custom->connect(...);
+    my $dbi = DBIx::Custom->connect(dsn => "...");
+
+    get '/foo' => sub {
+        my $self = shift;
+        $dbi->select(...);
+        $self->render;
+    };
+
+    app->start;
+
+The best way is using L<DBIx::Connector>. DBIx::Custom support L<DBIx::Connector> transparently
+if it is installed and connector is set to 1.
+
+The following example work well on hypnotoad preforking server.
+
+    use Mojolicious::Lite
+    use DBIx::Custom;
+
+    my $dbi = DBIx::Custom->connect(dsn => "...", connector => 1);
 
     get '/foo' => sub {
         my $self = shift;
