@@ -2,7 +2,7 @@ h1. DBIx::Custom Wiki
 
 h2. DBIx::Custom
 
-* "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBIx::Custom is useful and easy DBI wrapper.
+* "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBI extension to execute insert, update, delete, and select easily
 
 h2. Guide
 
