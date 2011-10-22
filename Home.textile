@@ -18,7 +18,6 @@ h2. Examples
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
 * *Method examples*
-** [[count()|Method count]] - count rows
 ** [[concat()|Method concat]] - concatenate table and column name
 
 * *Useful related modules*
