@@ -1,10 +1,7 @@
-=head2 Extend DBIx::Custom and create user class
-
-Do this.
+=head2 The way to Extend DBIx::Custom
 
     package MyDBI;
-
-    use base 'DBIx::Custom';
+    use DBIx::Custom -base;
 
     sub connect {
         my $self = shift->SUPER::new(@_);
@@ -13,32 +10,19 @@ Do this.
         $self->dbi_option->{mysql_enable_utf8} = 1;
 
         # Connect
-        $self->connect;
+        $self->SUPER::connect;
 
         # Do something
-        $self->register_filter(...);
-        $self->apply_filter(...);
-        $self->register_tag(...);
-        $self->base_table->method(
-            ... => sub { ... }
-        )
-        $self->table('book')->method(
-            ... => sub { ... }
-        )
 
         return $self;
     }
 
-=head2 MySQL Example
+=head2 Your class for MySQL
 
     package DBIx::Custom::MySQL;
+    use DBIx::Custom -base;
 
-    use strict;
-    use warnings;
-
-    use base 'DBIx::Custom';
-
-    __PACKAGE__->attr([qw/database host port/]);
+    has [qw/database host port/];
 
     sub connect {
         my $proto = shift;
@@ -63,16 +47,12 @@ Do this.
 
     1;
 
-=head2 SQLite Example
+=head2 Your class for SQLite
 
     package DBIx::Custom::SQLite;
+    use DBIx::Custom -base;
 
-    use strict;
-    use warnings;
-
-    use base 'DBIx::Custom';
-
-    __PACKAGE__->attr('database');
+    has 'database';
 
     sub connect {
         my $proto = shift;
