@@ -26,10 +26,6 @@ h2. Examples
 ** [[Mojolicious]] - Web framework Mojolicious
 ** [[DBIx::Connector]] - Database connection manager.
 
-h2. API Reference
-
-* "DBIx::Custom API reference":http://search.cpan.org/~kimoto/DBIx-Custom/ - DBIx::Custom API reference
-
 h2. Translation
 
 * "Japanese":http://d.hatena.ne.jp/perlcodesample/20110401/1305597081 - DBIx::Custom Reference for Japanese
