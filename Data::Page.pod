@@ -4,7 +4,7 @@ Data::Page is page manager. Page information is offten needed.
 If you pass only total page count, page count per page, and page posision,
 Get various page information.
 
-The following one is generally usage of Data::Page and limit cluase. 
+The following one is generally usage of Data::Page and limit cluase. This is MySQL example.
 
     my $total  = $dbi->select(table => 'book', column => ['count(*)']);
     my $count  = 50;
@@ -13,7 +13,7 @@ The following one is generally usage of Data::Page and limit cluase.
 
     my $result = $dbi->select(
         table => 'book'
-        append => "{limit $count $offset}"
+        append => "limit $offset $count"
     );
 
     my $pager = Data::Page->new($total, $count, $page);
@@ -35,9 +35,10 @@ This is very fast and easy.
     my $offset = ($page - 1) * $count;
 
     my $result = $dbi->select(
-        table  => 'book'
-        column => ['SQL_CALC_FOUND_ROWS *'],
-        append => "{limit $count $offset}"
+        table  => 'book',
+        prefix => 'SQL_CALC_FOUND_ROWS',
+        column => ['title'],
+        append => "limit $offset $count"
     );
 
     my $total = $dbi->execute('SELECT FOUND_ROWS()')->fetch_first->[0];
