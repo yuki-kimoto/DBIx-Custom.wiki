@@ -6,7 +6,7 @@ h2. DBIx::Custom
 
 h2. Guide
 
-* "DBIx::Custom Guide":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide.pod - DBIx::Custom colmplete guide.
+* [[DBIx::Custom Guide]] - Guide(incomplete)
 
 h2. Examples
 
