@@ -2,69 +2,27 @@
 
 =head2 Connection management
 
-If you want to use DBIx::Custom in such as mod_perl or prefork enviromnet safty, you can use database connection manager such as L<DBIx::Connector>.
+If you want to use DBIx::Custom safety in such as mod_perl or prefork environment , the best way is using database connection manager such as L<DBIx::Connector>.
 
-    my $connector = DBIx::Connector->new(
-        "dbi:mysql:database=$database",
-        $user,
-        $password,
-        {
-            %{DBIx::Custom->new->default_option},
-            mysql_enable_utf8 => 1
-        }
-    );
+DBIx::Custom supprot DBIx::Connector transparently if it is installed and connector option is set to 1
 
-    my $dbi = DBIx::Custom->connect(connector => $connector);
+    my $dbi = DBIx::Custom->connect(dsn => "...", connector => 1);
 
-Default L<DBI> option and your dbi option is passed to connection manager.
+You can get connection manger by connector attribute after connecting to database.
 
-You can also create class extending L<DBIx::Custom>.
-
-    package MyDBI;
-
-    use base 'DBIx::Custom';
-
-    use DBIx::Connector;
-
-    sub connect {
-        my $self = shift->SUPER::new(@_);
-
-        $self->option->{mysql_enable_utf8} = 1;
-        
-        # Connector
-        my $connector = DBIx::Connector->new(
-           $self->data_source,
-           $self->user,
-           $self->password,
-           {
-               %{$self->default_option},
-               %{$self->option}
-           }
-        );
-        $self->connector($connector);
-        
-        # Connect
-        $self->dbh;
-
-        # Do something
-
-        return $self;
-    }
+    my $connector = $dbi->connector; # DBIx::Connector object
 
 =head2 Transaction management
 
 use C<txn()> of L<DBIx::Connector>.
 
-    # Connection manager
-    my $connector = DBIx::Connector->new(
-        "dbi:mysql:database=$database",
-        $user,
-        $password,
-        DBIx::Custom->new->default_option
+    # Create a DBIx::Custom object using DBIx::Connector
+    my $dbi = DBIx::Custom->connect(
+        dsn => "dbi:mysql:database=$database",
+        user => $user,
+        password => $password,
+        connector => 1
     );
-
-    # Create a DBIx::Custom object with connector
-    my $dbi = DBIx::Custom->connect(connector => $connector);
 
     # Transaction success (commit)
     $dbi->connector->txn(sub {
@@ -78,5 +36,3 @@ use C<txn()> of L<DBIx::Connector>.
         die "Error";
         $dbi->insert(table => 'table1', param => {key1 => 3, key2 => 4});
     });
-
-
