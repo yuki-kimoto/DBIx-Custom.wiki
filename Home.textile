@@ -32,4 +32,5 @@ h2. API Reference
 
 h2. Translation
 
-* "DBIx::Custom Guide Japanese":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom/Guide/Ja.pod - DBIx::Custom::Guide Japanese translation
+* "Japanese":http://d.hatena.ne.jp/perlcodesample/20110401/1305597081 - DBIx::Custom Reference for Japanese
+
