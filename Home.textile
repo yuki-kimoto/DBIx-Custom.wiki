@@ -17,9 +17,6 @@ h2. Examples
 * *Filter examples*
 ** [[Time::Piece|Filter Time::Piece]] - Convert database DATE and DATETIME format from/to Time::Piece object
 
-* *Tag examples(DEPRECATED!)*
-** [[limit|Tag limit]] - limit tag(DEPRECATED!)
-
 * *Method examples*
 ** [[count()|Method count]] - count rows
 ** [[concat()|Method concat]] - concatenate table and column name
