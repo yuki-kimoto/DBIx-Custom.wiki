@@ -1,4 +1,3 @@
-
 =head1 NAME
 
 DBIx::Custom::Guides - DBIx::Custom user's Guides
@@ -88,9 +87,52 @@ All you need is C<cpan> command like other cpan modules.
 
 If you want to install L<DBIx::Custom> into user local environment, use C<cpanm> or C<perlbrew>.
 
-=head2 
-
 =head1 Connect to database
 
+If you want to connect to database, use C<connect> method.
+Let's try to connect to C<SQLite> database.
+
+  my $dbi = DBIx::Custom->connect(dsn => "dbi:SQLite:dbname=bookshop");
+
+C<dsn> is data source name, this is same as L<DBI>'s C<connect> method first argument.
+Return value is L<DBIx::Custom> object.
+
+=head2 C<user name and password>
+
+If user name and password is needed to connect to database,
+use C<user> and C<password> option.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=bookshop",
+    user => 'ken',
+    password => 'utj4857'
+  );
+
+=head2 C<DBI option>
+
+you can specify L<DBI> option by C<option> option.
+this is same as L<DBI>'s C<connect> method forth argument.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=bookshop",
+    option => {sqlite_unicode => 1}
+  );
+
+In L<DBIx::Custom>, the following options is set by default.
+
+>|perl|
+{
+  RaiseError => 1,
+  PrintError => 0,
+  AutoCommit => 1
+}
+||<
+
+If exeption is thrown, program is finished after error message is displayed.
+C<AutoCommit> mode is on.
+
+If you want to get these default LDBI> option, use C<default_option> attribute.
+
+  my $default_option = DBIx::Custom->new->default_option;
 
 =cut
