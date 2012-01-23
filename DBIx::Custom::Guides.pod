@@ -1,6 +1,7 @@
+
 =head1 NAME
 
-DBIx::Custom::Guides - DBIx::Custom Guides
+DBIx::Custom::Guides - DBIx::Custom user's Guides
 
 =head1 DESCRIPTION
 
@@ -11,7 +12,7 @@ Compared to other O/R mapper modules,
 it is easy to learn,
 because L<DBIx::Custom> has many SQL-like syntax for the SQL familiar users.
 
-=head1 FEATURES
+=head1 Features
 
 L<DBIx::Custom> has the following useful features.
 
@@ -78,5 +79,18 @@ This example shows L<DBIx::Custom> basic usage.
   $dbi->delete(where => {id => 1});
 
   my $rows = $dbi->select(table => 'book')->all;
+
+=head1 Installation
+
+All you need is C<cpan> command like other cpan modules.
+
+  cpan DBIx::Custom
+
+If you want to install L<DBIx::Custom> into user local environment, use C<cpanm> or C<perlbrew>.
+
+=head2 
+
+=head1 Connect to database
+
 
 =cut
