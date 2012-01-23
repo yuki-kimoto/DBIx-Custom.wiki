@@ -1,0 +1,82 @@
+=head1 NAME
+
+DBIx::Custom::Guides - DBIx::Custom Guides
+
+=head1 DESCRIPTION
+
+L<DBIx::Custom> is a L<DBI> extended class to execute 
+C<insert>, C<update>, C<delete>, and C<select> statement easily.
+L<DBIx::Custom> has many useful features.
+Compared to other O/R mapper modules,
+it is easy to learn,
+because L<DBIx::Custom> has many SQL-like syntax for the SQL familiar users.
+
+=head1 FEATURES
+
+L<DBIx::Custom> has the following useful features.
+
+=over 2
+
+=item *
+
+Execute C<insert>, C<update>, C<delete>, C<select> statement easily.
+
+=item *
+
+C<where> clause generator, it's very flexible.
+
+=item *
+
+Named place holder support
+
+=item *
+
+Model support
+
+=item *
+
+Connection manager support. You can use L<DBIx::Connector> transparently.
+
+=item *
+
+Available in many relational database systems,
+such as C<MySQL>, C<PostgreSQL>, C<SQLite>, C<Oracle>,
+C<Microsoft SQL Server>, C<Microsoft Access>, or etc.
+
+=item *
+
+Filtering by column name or data type. You can set filter 
+before data is sended to database or after data is sended from database.
+
+=item *
+
+C<order by> clause generator, it's flexible.
+
+=item *
+
+Fast multiple insert support, and C<bulk insert> support if it is available.
+
+=back
+
+If you find Ruby's ActiveRecord-like O/R mapper in Perl, plese use L<DBIx::Custom>.
+If you feel that L<DBIx::Class> is very complex and heavy, or
+L<DBIx::Simple> is too simple to create real applications,
+please try L<DBIx::Custom>.
+L<DBIx::Custom> is very light-weight module,
+but you can use it in both small and big projects.
+
+=head1 Getting Started
+
+This example shows L<DBIx::Custom> basic usage.
+
+  use DBIx::Custom;
+
+  my $dbi = DBIx::Custom->connect(dsn => $dsn);
+
+  $dbi->insert({id => 1, title => 'Perl'}, table => 'book');
+  $dbi->update({title => 'Perl'}, where => {id => 1});
+  $dbi->delete(where => {id => 1});
+
+  my $rows = $dbi->select(table => 'book')->all;
+
+=cut
