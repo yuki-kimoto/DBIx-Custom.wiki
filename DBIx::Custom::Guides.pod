@@ -1,3 +1,4 @@
+
 =encoding utf8
 
 =head1 NAME
@@ -134,5 +135,155 @@ C<AutoCommit> mode is on.
 If you want to get these default LDBI> option, use C<default_option> attribute.
 
   my $default_option = DBIx::Custom->new->default_option;
+
+=head1 Connecting examples
+
+=head2 C<MySQL>
+
+C<MySQL> connecting examples:
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:mysql:database=bookshop",
+    user => 'ken',
+    password => '!LFKD%$&',
+    option => {mysql_enable_utf8 => 1}
+  );
+
+If L<DBI>'s C<mysql_enable_utf8> option is set to 1,
+Perl internal string is converted to UTF-8 byte string automatically.
+
+You can specify C<host> and C<port> in data source name.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:mysql:database=bookshop;host=somehost.com;port=3306",
+    user => 'ken',
+    password => '!LFKD%$&',
+  );
+
+=head2 C<PostgreSQL>
+
+C<PostgreSQL> connecting examples:
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:Pg:dbname=bookshop",
+    user => 'ken',
+    password => '!LFKD%$&',
+    option => {pg_enable_utf8  => 1}
+  );
+
+If L<DBI>'s C<pg_enable_utf8> option is set to 1,
+Perl internal string is converted to UTF-8 byte string automatically.
+
+You can specify C<host> and C<port> in data source name.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:Pg:dbname=$dbname;host=somehost.com;port=5432;",
+    user => 'ken',
+    password => '!LFKD%$&',
+  );
+
+=head2 C<SQLite>
+
+C<SQLite> connecting examples:
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=$database",
+    option => {sqlite_unicode => 1}
+  );
+
+If L<DBI>'s C<sqlite_unicode> option is set to 1,
+Perl internal string is converted to UTF-8 byte string automatically.
+
+In C<SQLite> you can create database on memory.
+This is useful in test.
+
+  my $dbi = DBIx::Custom->connect(dsn => "dbi:SQLite:dbname=:memory:");
+
+=head2 C<Oracle>
+
+L<Oracle> connecting examples.
+
+=over 2
+
+=item * Connect using net service name
+
+Oracle has several connecting way. This is example using C<net service name>.
+
+  my $dbi = DBIx::Custom->connect(dsn => "dbi:Oracle:$net_service_name");
+
+when you use C<net service name>, you should defined C<net service name> in C<tnsnames.ora> file
+on the following path.
+
+  $ORACLE_HOME/network/admin/tnsnames.ora
+
+C<tnsnames.ora> example:
+
+	mydb =
+	  (DESCRIPTION =
+	    (ADDRESS_LIST =
+	      (ADDRESS = (PROTOCOL = TCP)(HOST = localhost)(PORT = 1521))
+	    )
+	    (CONNECT_DATA =
+	      (SID = XE)
+	    )
+	  )
+
+C<mydb> is C<net service name>. Real database name(C<EX> in this example) is set to C<SID>.
+
+=item * Connect using database name
+
+You can connect to database by database naem.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => 'dbi:Oracle:host=localhost;port=1521;sid=$database',
+  );
+
+You set database name to C<sid>.
+
+=back
+
+=head2 C<Microsoft SQL Server>
+
+C<Microsoft SQL Server> examples:
+
+If you want to connect to C<Microsoft SQL Server>, C<ODBC> is good.
+In this section, there are only C<ODBC> examples.
+
+=over 2
+
+=item * Connecting using C<Windows Authentication>
+
+C<Microsoft SQL Server> has sevral connecting ways.
+This is example using C<Windows Authentication>
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:driver={SQL Server};Server={localhost\\SQLEXPRESS};"
+      . "Trusted_Connection=yes;AutoTranslate=No;Database=master;",
+  );
+
+If you use C<Windows Authentication>, you must set C<Trusted_Connection> to C<yes>.
+C<driver> value is C<{SQL Server}>, C<Server> value is C<HOST_NAME\\OBJECT_NAME> like C<{localhost\\SQLEXPRESS}>.
+C<AutoTranslate> is set to C<No>. Database name is set to C<Database> value.
+
+You can set C<port> number in the following way.
+
+  Server={localhost\\SQLEXPRESS,1433}
+
+=item * Connecting using C<SQL Server Authentication>
+
+Data soruce name using C<SQL Server Authentication>
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:driver={SQL Server};Server={localhost\\SQLEXPRESS};"
+      . "Trusted_Connection=No;AutoTranslate=No;Database=master;",
+    user => 'kimoto',
+    password => 'iejfid'
+  );
+
+This is almost same as C<Windows Authentication>, but C<Trusted_Connection> value is set C<No>.
+C<user> and C<password> is needed.
+
+If you can't connect to database by C<SQL Server Authentication>,
+check if C<SQL Server Authentication> is enabled.
 
 =cut
