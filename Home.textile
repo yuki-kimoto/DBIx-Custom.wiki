@@ -6,7 +6,8 @@ h2. DBIx::Custom
 
 h2. Guide
 
-* [[DBIx::Custom Guide]] - Guide(incomplete)
+* [[DBIx::Custom Guide]] - Guide(old and incomplete)
+* [[DBIx::Custom::Guides]] - Guildes(new and incomplete)
 
 h2. Examples
 
