@@ -1,4 +1,3 @@
-
 =encoding utf8
 
 =head1 NAME
@@ -284,5 +283,54 @@ This is almost same as Windows Authentication, but C<Trusted_Connection> is set 
 C<user> and C<password> is needed.
 If you can't connect to database by SQL Server Authentication,
 check if SQL Server Authentication is enabled.
+
+=back
+
+=head2 C<Microsoft Access>
+
+Microsoft SQL Server examples:
+
+If you want to connect to Microsoft Access, C<ODBC> is good.
+In this section, there are only ODBC examples.
+
+=over 2
+
+=item * C<mdb file>
+
+Microsoft Access has sevral database format.
+This is mdb format database connecting example.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:driver=Microsoft Access Driver (*.mdb);dbq=hoge.mdb",
+  );
+
+mdb don't support join clause, so L<DBIx::Custom> also can't use C<join> option.
+
+=item * C<Microsoft Access 2007 accdb file>
+
+You must install Microsoft 2007 accdb driver from the following site.
+
+L<http://www.microsoft.com/download/en/details.aspx?id=23734>
+
+This is accdb file connecting example. Note that C<Driver> value is surrounded by C<{}>.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=hoge.accdb",
+  );
+
+In accdb format you can use join clause, but you can't contain C<.> in column name,
+so C<separator> is set to other charactor, such as C<->.
+
+  $dbi->separator('-');
+
+=item * C<Microsoft Access 2010 accdb file>
+
+You must install Microsoft 2007 accdb driver from the following site.
+
+L<http://www.microsoft.com/download/en/details.aspx?id=13255>
+
+Connecting way is same as above Microsoft Access 2007 example.
+
+=back
 
 =cut
