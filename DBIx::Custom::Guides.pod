@@ -1,4 +1,3 @@
-
 =encoding utf8
 
 =head1 NAME
@@ -123,11 +122,11 @@ this is same as L<DBI>'s C<connect> method forth argument.
 
 In L<DBIx::Custom>, the following options is set by default.
 
-{
-  RaiseError => 1,
-  PrintError => 0,
-  AutoCommit => 1
-}
+  {
+    RaiseError => 1,
+    PrintError => 0,
+    AutoCommit => 1
+  }
 
 If exeption is thrown, program is finished after error message is displayed.
 C<AutoCommit> mode is on.
