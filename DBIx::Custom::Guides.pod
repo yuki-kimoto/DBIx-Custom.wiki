@@ -140,7 +140,7 @@ If you want to get these default LDBI> option, use C<default_option> attribute.
 
 =head2 C<MySQL>
 
-C<MySQL> connecting examples:
+MySQL connecting examples:
 
   my $dbi = DBIx::Custom->connect(
     dsn => "dbi:mysql:database=bookshop",
@@ -162,7 +162,7 @@ You can specify C<host> and C<port> in data source name.
 
 =head2 C<PostgreSQL>
 
-C<PostgreSQL> connecting examples:
+PostgreSQL connecting examples:
 
   my $dbi = DBIx::Custom->connect(
     dsn => "dbi:Pg:dbname=bookshop",
@@ -184,7 +184,7 @@ You can specify C<host> and C<port> in data source name.
 
 =head2 C<SQLite>
 
-C<SQLite> connecting examples:
+SQLite connecting examples:
 
   my $dbi = DBIx::Custom->connect(
     dsn => "dbi:SQLite:dbname=$database",
@@ -201,7 +201,7 @@ This is useful in test.
 
 =head2 C<Oracle>
 
-L<Oracle> connecting examples.
+Oracle connecting examples.
 
 =over 2
 
@@ -211,12 +211,12 @@ Oracle has several connecting way. This is example using C<net service name>.
 
   my $dbi = DBIx::Custom->connect(dsn => "dbi:Oracle:$net_service_name");
 
-when you use C<net service name>, you should defined C<net service name> in C<tnsnames.ora> file
+when you use net service name, you should defined net service name in C<tnsnames.ora> file
 on the following path.
 
   $ORACLE_HOME/network/admin/tnsnames.ora
 
-C<tnsnames.ora> example:
+tnsnames.ora example:
 
 	mydb =
 	  (DESCRIPTION =
@@ -228,32 +228,32 @@ C<tnsnames.ora> example:
 	    )
 	  )
 
-C<mydb> is C<net service name>. Real database name(C<EX> in this example) is set to C<SID>.
+C<mydb> value is net service name. C<SID> value is real database name(C<EX> in this example).
 
 =item * Connect using database name
 
-You can connect to database by database naem.
+You can connect to database by database name.
 
   my $dbi = DBIx::Custom->connect(
     dsn => 'dbi:Oracle:host=localhost;port=1521;sid=$database',
   );
 
-You set database name to C<sid>.
+C<sid> value is database name.
 
 =back
 
 =head2 C<Microsoft SQL Server>
 
-C<Microsoft SQL Server> examples:
+Microsoft SQL Server examples:
 
-If you want to connect to C<Microsoft SQL Server>, C<ODBC> is good.
-In this section, there are only C<ODBC> examples.
+If you want to connect to Microsoft SQL Server, C<ODBC> is good.
+In this section, there are only ODBC examples.
 
 =over 2
 
 =item * Connecting using C<Windows Authentication>
 
-C<Microsoft SQL Server> has sevral connecting ways.
+Microsoft SQL Server has sevral connecting ways.
 This is example using C<Windows Authentication>
 
   my $dbi = DBIx::Custom->connect(
@@ -261,17 +261,17 @@ This is example using C<Windows Authentication>
       . "Trusted_Connection=yes;AutoTranslate=No;Database=master;",
   );
 
-If you use C<Windows Authentication>, you must set C<Trusted_Connection> to C<yes>.
-C<driver> value is C<{SQL Server}>, C<Server> value is C<HOST_NAME\\OBJECT_NAME> like C<{localhost\\SQLEXPRESS}>.
-C<AutoTranslate> is set to C<No>. Database name is set to C<Database> value.
+If you use Windows Authentication, you must set C<Trusted_Connection> to C<yes>.
+C<driver> is set to C<{SQL Server}>, C<Server> is set to C<HOST_NAME\\OBJECT_NAME> like C<{localhost\\SQLEXPRESS}>.
+C<AutoTranslate> is set to C<No>, C<Database> value is database name.
 
-You can set C<port> number in the following way.
+You can also set C<port> number in the following way.
 
   Server={localhost\\SQLEXPRESS,1433}
 
 =item * Connecting using C<SQL Server Authentication>
 
-Data soruce name using C<SQL Server Authentication>
+Using SQL Server Authentication example.
 
   my $dbi = DBIx::Custom->connect(
     dsn => "dbi:ODBC:driver={SQL Server};Server={localhost\\SQLEXPRESS};"
@@ -280,10 +280,9 @@ Data soruce name using C<SQL Server Authentication>
     password => 'iejfid'
   );
 
-This is almost same as C<Windows Authentication>, but C<Trusted_Connection> value is set C<No>.
+This is almost same as Windows Authentication, but C<Trusted_Connection> is set C<No>.
 C<user> and C<password> is needed.
-
-If you can't connect to database by C<SQL Server Authentication>,
-check if C<SQL Server Authentication> is enabled.
+If you can't connect to database by SQL Server Authentication,
+check if SQL Server Authentication is enabled.
 
 =cut
