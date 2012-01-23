@@ -97,7 +97,7 @@ Let's try to connect to C<SQLite> database.
 C<dsn> is data source name, this is same as L<DBI>'s C<connect> method first argument.
 Return value is L<DBIx::Custom> object.
 
-=head2 C<user name and password>
+=head2 user name and password
 
 If user name and password is needed to connect to database,
 use C<user> and C<password> option.
@@ -108,7 +108,7 @@ use C<user> and C<password> option.
     password => 'utj4857'
   );
 
-=head2 C<DBI option>
+=head2 DBI option
 
 you can specify L<DBI> option by C<option> option.
 this is same as L<DBI>'s C<connect> method forth argument.
@@ -120,13 +120,11 @@ this is same as L<DBI>'s C<connect> method forth argument.
 
 In L<DBIx::Custom>, the following options is set by default.
 
->|perl|
 {
   RaiseError => 1,
   PrintError => 0,
   AutoCommit => 1
 }
-||<
 
 If exeption is thrown, program is finished after error message is displayed.
 C<AutoCommit> mode is on.
