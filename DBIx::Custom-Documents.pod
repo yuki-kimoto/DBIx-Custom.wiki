@@ -1,0 +1,248 @@
+
+=encoding utf8
+
+=head1 DBIx::Custom Documents
+
+L<DBIx::Custom> is a DBI extended class to execute C<insert>, C<update>, C<delete>, and C<select> statement easily. L<DBIx::Custom> has many useful features. Compared to other O/R mapper modules, it is easy to learn, because L<DBIx::Custom> has many SQL=item * like syntax.
+
+This is an example.
+
+  use DBIx::Custom;
+  
+  # Connect to database
+  my $dbi = DBIx::Custom=item * >connect(dsn => $dsn);
+  
+  # Insert
+  $dbi=item * >insert({id => 1, title => 'Perl'}, table => 'book');
+  
+  # Update
+  $dbi=item * >update({title => 'Perl'}, table => 'book', where => {id => 1});
+  
+  # Delete
+  $dbi=item * >delete(where => {id => 1}, table => 'book');
+  
+  # Select
+  my $rows = $dbi=item * >select(table => 'book')=item * >all;
+
+=head2 Features
+
+L<DBIx::Custom> have the following features.
+
+=over 2
+
+=item * Execute C<insert>, C<update>, C<delete>, or C<select> statement easily
+
+=item * Create where clause flexibly
+
+=item * Named place holder support
+
+=item * Model support
+
+=item * Connection manager support
+
+=item * Choice your favorite relational database management system, MySQL, SQLite, PostgreSQL, Oracle, Microsoft SQL Server, Microsoft Access, DB2 or anything,
+
+=item * Filtering by data type or column name
+
+=item * Create order by clause flexibly
+
+=item * Fast multiple data insert support
+
+=item * Bulk insert support (MySQL, PostgreSQL)
+
+=back
+
+If you search O/R mapper like Ruby's ActiveRecord
+or think L<DBIx::Custom> is very complex
+or think L<DBIx::Simple> don't have enough features,
+I recommend L<DBIx::Custom> for you.
+L<DBIx::Custom> also have SQL generation features like L<SQL::Abstruct>.
+L<DBIx::Custom> is not depended on specific RDBMS.
+you can use this module with any RDMBS.
+
+=head2 Installation
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110508/1307362545:title=DBIx::Customのインストール]
+
+=back
+
+=head2 Connect to database
+
+DBIx::Customはたくさんのデータベースでも利用することができます。
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110516/1307875788:title=データベースへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110507/1307361468:title=MySQLへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110510/1307364640:title=PostgreSQLへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110509/1307363867:title=SQLiteへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110512/1307874412:title=Oracleへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110515/1307874747:title=Microsoft SQL Serverへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110513/1307874545:title=Microsoft Accessへ接続する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110514/1307874676:title=DB2へ接続する]
+
+=back
+
+=head2 Query execution
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110708/1313644365:title=SQLを実行する execute]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110916/1319239908:title=executeのオプション]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110129/1300165343:title=行の挿入 insert]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110130/1300165343:title=行の更新 update]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110201/1300165343:title=すべての行の更新 update_all]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110202/1300165343:title=行の削除 delete]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110203/1300165343:title=すべての行の削除 delete_all]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110210/1300165343:title=行の選択 select]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110925/1320313957:title=whereオプション]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110814/1317875850:title=行の件数を取得する count]
+
+=back
+
+=head2 Fetching of rows
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110709/1313644704:title=行をフェッチする]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20120402/1333368751:title=便利なフェッチ方法]
+
+=back
+
+=head2 "where" clause dinamic generation
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110924/1320313384:title=動的なWhere句の生成]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110624/1311042215:title=or条件による検索]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110204/1300165343:title=Where句で日付の範囲を指定する]
+
+=back
+
+=head2 "order by" clause dinamic generation
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110928/1320416975:title=Order By句の生成]
+
+=back
+
+=head2 Filtering
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110926/1320319816:title=列名によるフィルタリング]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110927/1320329236:title=型によるフィルタリング]
+
+=back
+
+=head2 Model
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110816/1318029075:title=モデルを生成する create_model]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110828/1318850308:title=外部定義したモデルの取り込み include_model]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110905/1319006181:title=モデルを取得する model]
+
+=back
+
+=head2 Advanced
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110720/1316138277:title=予約語のためのクォートを変更する quote]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110801/1317036702:title=テーブル名と列名の区切り文字を変更する separator]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110123/1300165343:title=DBIx::Connectorを利用する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110804/1317125191:title=検索するテーブルから特定のテーブルを除外する exclude_table]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110805/1317195340:title=データベースの列の情報を設定する user_column_info]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110807/1317348255:title=データタイプの一覧の取得  available_datatype]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110810/1317638296:title=タイプ名の一覧の取得 available_typename]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110812/1317786773:title=select文で利用する列名を簡単に生成する column]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110815/1317967361:title=update文で値を代入する部分を動的に生成する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110826/1318632897:title=insert文の中のvaluesの部分を動的に生成する values_clause]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110825/1318591639:title=テーブルの情報を取得する get_table_info]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110824/1318591588:title=列の情報を取得する get_column_info]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110902/1319005193:title=like演算子のための値を生成する like_value]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110903/1319005554:title=パラメーターをマージする merge_param]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110904/1319005796:title=ヘルパーメソッドを登録する helper]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110907/1319006732:title=DBIx::Customオブジェクトを生成する new]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110908/1319007299:title=フィルタ関数を登録するregister_filter]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110909/1319007778:title=モデルをセットアップする setup_model]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110910/1319008051:title=指定したテーブルのすべての列のデータタイプを表示する show_datatype]
+=item * [http://d.hatena.ne.jp/perlcodesample/20110911/1319008159:title=すべてのテーブルを表示する show_tables]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110919/1319978507:title=パラメーターをマッピングする mapper]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110923/1320306691:title=現在時刻を生成するサブルーチンの登録 now]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20111102/1322478136:title=大量のインサートを高速化する]
+
+=back
+
+=head2 Debug
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110214/1303702930:title=実行されたSQLを確認する]
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110719/1316135650:title=最後に実行されたSQLを取得する last_sql]
+
+=back
+
+=head2 Performance
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20120903/1346635212:title=廃止予定のタグの解析機能を停止してパフォーマンスを上げる]
+
+=back
+
+=head2 Others
+
+=over 2
+
+=item * [http://d.hatena.ne.jp/perlcodesample/20110620/1310369955:title=テーブルの存在を確認する]
+
+=back
