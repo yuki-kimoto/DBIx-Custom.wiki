@@ -15,6 +15,10 @@ This will be moved to [[DBIx::Custom Documents]].
 * [[DBIx::Custom Guide]] - Guide(old and incomplete)
 * [[DBIx::Custom::Guides]] - Guildes(new and incomplete)
 
+h2. API References
+
+* "API References":http://search.cpan.org/~kimoto/DBIx-Custom/
+
 h2. Examples
 
 * *General topic*
@@ -29,7 +33,3 @@ h2. Examples
 ** [[Mojolicious::Lite]] - Web framework Mojolicious::Lite
 ** [[Mojolicious]] - Web framework Mojolicious
 ** [[DBIx::Connector]] - Database connection manager.
-
-h2. Translation
-
-* "Japanese":http://d.hatena.ne.jp/perlcodesample/20110401/1305597081 - DBIx::Custom Reference for Japanese
