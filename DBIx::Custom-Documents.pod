@@ -69,8 +69,6 @@ you can use this module with any RDMBS.
 
 =head2 Connect to database
 
-DBIx::Customはたくさんのデータベースでも利用することができます。
-
 =over 2
 
 =item * [[Connect to Database]]
@@ -129,7 +127,7 @@ DBIx::Customはたくさんのデータベースでも利用することがで�
 
 =back
 
-=head2 Fetching of rows
+=head2 Fetching rows
 
 =over 2
 
