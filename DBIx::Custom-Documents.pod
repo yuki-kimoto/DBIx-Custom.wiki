@@ -75,6 +75,8 @@ DBIx::Customはたくさんのデータベースでも利用することがで�
 
 =item * [[Connect to Database]]
 
+=over 2
+
 =item * [http://d.hatena.ne.jp/perlcodesample/20110507/1307361468:title=MySQLへ接続する]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110510/1307364640:title=PostgreSQLへ接続する]
@@ -91,13 +93,19 @@ DBIx::Customはたくさんのデータベースでも利用することがで�
 
 =back
 
+=back
+
 =head2 Query execution
 
 =over 2
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110708/1313644365:title=SQLを実行する execute]
 
+=over 2
+
 =item * [http://d.hatena.ne.jp/perlcodesample/20110916/1319239908:title=executeのオプション]
+
+=back
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110129/1300165343:title=行の挿入 insert]
 
@@ -111,7 +119,11 @@ DBIx::Customはたくさんのデータベースでも利用することがで�
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110210/1300165343:title=行の選択 select]
 
+=over 2
+
 =item * [http://d.hatena.ne.jp/perlcodesample/20110925/1320313957:title=whereオプション]
+
+=back
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110814/1317875850:title=行の件数を取得する count]
 
