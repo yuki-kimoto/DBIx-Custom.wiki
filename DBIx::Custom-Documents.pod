@@ -73,7 +73,7 @@ DBIx::Customはたくさんのデータベースでも利用することがで�
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110516/1307875788:title=データベースへ接続する]
+=item * [[Connect to Database]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110507/1307361468:title=MySQLへ接続する]
 
