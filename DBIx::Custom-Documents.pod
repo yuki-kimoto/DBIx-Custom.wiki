@@ -2,7 +2,7 @@
 
 =head1 DBIx::Custom Documents
 
-L<DBIx::Custom> is a DBI extended class to execute C<insert>, C<update>, C<delete>, and C<select> statement easily. L<DBIx::Custom> has many useful features. Compared to other O/R mapper modules, it is easy to learn, because L<DBIx::Custom> has many SQL=item * like syntax.
+L<DBIx::Custom> is a DBI extended class to execute C<insert>, C<update>, C<delete>, and C<select> statement easily. L<DBIx::Custom> has many useful features. Compared to other O/R mapper modules, it is easy to learn, because L<DBIx::Custom> has many SQL-like syntax.
 
 This is an example.
 
