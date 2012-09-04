@@ -1,0 +1,43 @@
+=head1 Connect to database
+
+[[DBIx::Custom Documents]] >
+
+To connect database, use C<connect> method. In this example, database is SQLite.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=bookshop"
+  );
+
+Set data source name to C<dsn> attribute. data source name is depended on each database.
+If successful, return L<DBIx::Custom> object.
+
+=head2 User name and password
+
+If Database connection need user name and password, use C<user> and C<password> attribute.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=bookshop",
+    user => 'ken',
+    password => 'utj4857'
+  );
+
+=head1 DBI option
+
+L<DBI> options needed, use C<option> attribute.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=bookshop",
+    option => {sqlite_unicode => 1}
+  );
+
+The following values is set as L<DBI> option default values. If error occur, exception is thrown, and auto-commit is on.
+
+  {
+    RaiseError => 1,
+    PrintError => 0,
+    AutoCommit => 1
+  }
+
+If default L<DBI> options is needed, C<default_option> attribute has these values.
+
+  my $default_option = DBIx::Custom->new->default_option;
