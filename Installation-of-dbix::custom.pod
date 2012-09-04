@@ -1,0 +1,9 @@
+=head1 Installation of DBIx:Custom / DBIx::Custom Documents
+
+L<DBIx::Custom> is installed by C<cpan> command.
+
+  cpan DBIx::Custom
+
+you can install this module into both Windows and Unix/Linux system. C<cpan> command need root authority. If you want to install it into user local environment, use some tools like L<cpanm>.
+
+([[DBIx::Custom Documents]])
