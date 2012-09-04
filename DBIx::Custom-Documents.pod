@@ -1,4 +1,3 @@
-
 =encoding utf8
 
 =head1 DBIx::Custom Documents
@@ -10,19 +9,19 @@ This is an example.
   use DBIx::Custom;
   
   # Connect to database
-  my $dbi = DBIx::Custom=item * >connect(dsn => $dsn);
+  my $dbi = DBIx::Custom->connect(dsn => $dsn);
   
   # Insert
-  $dbi=item * >insert({id => 1, title => 'Perl'}, table => 'book');
+  $dbi->insert({id => 1, title => 'Perl'}, table => 'book');
   
   # Update
-  $dbi=item * >update({title => 'Perl'}, table => 'book', where => {id => 1});
+  $dbi->update({title => 'Perl'}, table => 'book', where => {id => 1});
   
   # Delete
-  $dbi=item * >delete(where => {id => 1}, table => 'book');
+  $dbi->delete(where => {id => 1}, table => 'book');
   
   # Select
-  my $rows = $dbi=item * >select(table => 'book')=item * >all;
+  my $rows = $dbi->select(table => 'book')->all;
 
 =head2 Features
 
