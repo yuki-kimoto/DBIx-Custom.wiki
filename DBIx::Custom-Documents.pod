@@ -63,7 +63,7 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110508/1307362545:title=DBIx::Customのインストール]
+=item * [[Installation of DBIx::Custom]]
 
 =back
 
