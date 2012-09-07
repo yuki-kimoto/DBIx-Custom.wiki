@@ -1,0 +1,39 @@
+=head1 Connect to Oracle
+
+[[DBIx::Custom Documents]] >
+
+Connect to C<Oracle> by C<connect> method.
+
+=head2 Connect using net service name
+
+  # Connect to Oracle(Net servrice name)
+  my $dbi = DBIx::Custom->connect(dsn => "dbi:Oracle:$net_service_name");
+
+When using net service name, C<tnsnames.ora> file is needed. this file define net service name
+and put it on the following pass.
+
+  $ORACLE_HOME/network/admin/tnsnames.ora
+
+C<tnsnames.ora> example:
+
+  mydb =
+    (DESCRIPTION =
+      (ADDRESS_LIST =
+        (ADDRESS = (PROTOCOL = TCP)(HOST = localhost)(PORT = 1521))
+      )
+      (CONNECT_DATA =
+        (SID = XE)
+      )
+    )
+
+C<mydb> is net service name. C<SID> is database name(this example XE)
+
+=head2 Connect using database name directory
+
+  # Connect to Oracle (SID)
+  my $dbi = DBIx::Custom->connect(
+    dsn => 'dbi:Oracle:host=localhost;port=1521;sid=$database',
+  );
+
+C<sid> is database name. For example, when using Oracle Expression edition, C<EX> is default database name.
+When port number is noting, connect to port 1526, 1521 automatically in order.
