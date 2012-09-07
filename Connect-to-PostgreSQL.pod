@@ -1,6 +1,6 @@
 =head1 Connect to PostgreSQL
 
-Connect to MySQL server by connect method.
+Connect to MySQL server by C<connect> method.
 
   my $dbi = DBIx::Custom->connect(
     dsn => "dbi:Pg:dbname=bookshop",
