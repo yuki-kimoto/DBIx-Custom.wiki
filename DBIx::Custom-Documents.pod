@@ -79,15 +79,15 @@ you can use this module with any RDMBS.
 
 =item * [[Connect to PostgreSQL]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110509/1307363867:title=SQLiteへ接続する]
+=item * [[Connect to SQLite]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110512/1307874412:title=Oracleへ接続する]
+=item * [[Connect to Oracle]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110515/1307874747:title=Microsoft SQL Serverへ接続する]
+=item * [[Connect to Microsoft SQL Server]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110513/1307874545:title=Microsoft Accessへ接続する]
+=item * [[Connect to Microsoft Access]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110514/1307874676:title=DB2へ接続する]
+=item * [[Connect to DB2]]
 
 =back
 
