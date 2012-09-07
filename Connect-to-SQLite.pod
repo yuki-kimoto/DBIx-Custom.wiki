@@ -1,0 +1,19 @@
+
+=head1 Connect to SQLite
+
+Connect to SQLite by C<connect> method.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=$database",
+    option => {sqlite_unicode => 1}
+  );
+
+set C<dsn> to data source name, and C<option> to L<DBI> options. Return value is L<DBIx::Custom> object.
+
+C<sqlite_unicode> option set to C<1>, Perl internal string is automatically converted to UTF-8 byte string.
+
+SQLite can connect to on-memory database for test.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:SQLite:dbname=:memory:"
+  );
