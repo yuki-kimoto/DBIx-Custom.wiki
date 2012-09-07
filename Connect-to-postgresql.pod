@@ -1,0 +1,25 @@
+=head1 Connect to PostgreSQL
+
+Connect to MySQL server by connect method.
+
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:Pg:dbname=bookshop",
+    user => 'ken',
+    password => '!LFKD%$&',
+    option => {pg_enable_utf8  => 1}
+  );
+
+set C<dsn> to data source name, C<user> to user name, C<password> to password, and C<option> to L<DBI> options. Return value is L<DBIx::Custom> object.
+
+
+C<pg_enable_utf8> option set to C<1>, Perl internal string is automatically converted to UTF-8 byte string.
+
+Data source can contain host name and port number to connect remote MySQL server.
+
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:Pg:dbname=$dbname;host=somehost.com;port=5432;",
+    user => 'ken',
+    password => '!LFKD%$&',
+  );
