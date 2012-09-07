@@ -1,5 +1,6 @@
-
 =head1 Connect to SQLite
+
+[[DBIx::Custom Documents]] >
 
 Connect to SQLite by C<connect> method.
 
