@@ -77,7 +77,7 @@ you can use this module with any RDMBS.
 
 =item * [[Connect to MySQL]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110510/1307364640:title=PostgreSQLへ接続する]
+=item * [[Connect to PostgreSQL]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110509/1307363867:title=SQLiteへ接続する]
 
