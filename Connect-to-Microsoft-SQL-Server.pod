@@ -1,0 +1,38 @@
+
+=head1 Connect to Microsoft SQL Server
+
+[[DBIx::Custom Documents]] >
+
+Connect to Microsoft SQL Server by C<connect> method.
+
+=head2 Connect using Windows authentication
+
+  # Data source name (Windows authentication)
+  my $dsn = "dbi:ODBC:driver={SQL Server};Server={localhost\\SQLEXPRESS};"
+    . "Trusted_Connection=yes;AutoTranslate=No;Database=master;";
+
+  # Connect
+  my $dbi = DBIx::Custom->connect(dsn => $dsn);
+  
+Data source name start with C<dbi:ODBC:>. C<driver> value is C<{SQL Server}>. C<Server> value is C<{HOST_NAME\\OBJECT_NAME}>. 
+
+When using Windows authentication, C<Trusted_Connection> is set to C<yes>.
+C<AutoTranslate> is set to C<No>. C<Database> is set to database name.
+
+When using port number, C<Server> value is the following format.
+
+  # With port number
+  Server={localhost\\SQLEXPRESS,1433}
+
+=head2 SQL Server authentiction
+
+  # Data source name (SQL Server authentication)
+  my $dsn = "dbi:ODBC:driver={SQL Server};Server={localhost\\SQLEXPRESS};"
+  . "Trusted_Connection=No;AutoTranslate=No;Database=master;";
+
+  # Connect
+  my $dbi = DBIx::Custom->connect(dsn => $dsn, user => 'kimoto', password => 'iejfid');
+
+Almost same as Windows authentiction, but C<Trusted_Connection> is set to C<No>. In SQL Server authentiction, C<password> is needed.
+
+Note that SQL Server setting must allow SQL Server authentication.
