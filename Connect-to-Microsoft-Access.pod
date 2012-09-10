@@ -1,5 +1,7 @@
 =head1 Connect to Microsoft Access
 
+[[DBIx::Custom Documents]] >
+
 Connect to Microsoft Access by C<connect> method.
 
 =head2 mdb file
