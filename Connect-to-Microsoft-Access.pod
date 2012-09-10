@@ -1,0 +1,33 @@
+=head1 Connect to Microsoft Access
+
+Connect to Microsoft Access by C<connect> method.
+
+=head2 mdb file
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:driver=Microsoft Access Driver (*.mdb);dbq=hoge.mdb",
+  );
+
+Set C<dsn> to data source name. Return value is L<DBIx::Custom> object.
+
+L<DBIx::Custom> don't support C<join> in mdb file. This is restrict of Microsoft Access mdb file.
+
+=head2 Microsoft Access 2007 accdb file
+
+At first, [http://www.microsoft.com/en-us/download/details.aspx?id=23734:title=2007 ODBC Driver] is needed.
+
+Set C<dsn> to the following way. Note that this is a bit different from the above mdb file.(surrounded by {}).
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:ODBC:Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=hoge.accdb",
+  );
+
+accdb file can use C<join>, but column name can't contain C<.>(dot). Change separator default C<.> to C<->.
+
+  $dbi->separator('-');
+
+=head2 Microsoft Access 2010 accdb file
+
+[http://www.microsoft.com/en-us/download/details.aspx?id=13255:title=2010 ODBC Driver] is needed.
+
+The way to connect is same as 2007.
