@@ -1,0 +1,14 @@
+=head1 Connect to DB2
+
+[[DBIx::Custom Documents]] >
+
+Connect to DB2 by C<connect> method.
+
+  my $dbi = DBIx::Custom->connect(
+    dsn => "dbi:DB2:db_name",
+    user => $username,
+    password => $password
+  );
+
+Set C<dsn> to data source name. Return value is L<DBIx::Custom> object.
+
