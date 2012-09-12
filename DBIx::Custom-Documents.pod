@@ -97,33 +97,33 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110708/1313644365:title=SQLを実行する execute]
+=item * [[Execute SQL]] 
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110916/1319239908:title=executeのオプション]
+=item * [[execute method options]]
 
 =back
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110129/1300165343:title=行の挿入 insert]
+=item * [[Insert row]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110130/1300165343:title=行の更新 update]
+=item * [[Update row]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110201/1300165343:title=すべての行の更新 update_all]
+=item * [[Update all rows]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110202/1300165343:title=行の削除 delete]
+=item * [[Delete row]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110203/1300165343:title=すべての行の削除 delete_all]
+=item * [[Delete all rows]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110210/1300165343:title=行の選択 select]
+=item * [[Select row]] 
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110925/1320313957:title=whereオプション]
+=item * [[where option detail]]
 
 =back
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110814/1317875850:title=行の件数を取得する count]
+=item * [[Count rows]]
 
 =back
 
