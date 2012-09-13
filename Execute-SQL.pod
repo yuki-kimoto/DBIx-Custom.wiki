@@ -1,0 +1,92 @@
+
+=head1 Execute SQL
+
+[[DBIx::Custom Documents]] >
+
+Execute SQL by C<execute> method.
+
+  # Execute SQL
+  my $result = $dbi->execute("select * from book");
+
+Return value is L<DBIx::Custom::Result> object.
+Get all rows by C<all> method.
+
+  # Fetch all rows
+  my $rows = $result->all;
+
+=head2 Named place holder
+
+L<DBIx::Custom> support named place holder.
+
+  # Named placeholder
+  my $result = $dbi->execute(
+    "select * from book where title = :title",
+    {title => 'Perl'}
+  );
+
+Named place holder start with C<:>(colon) like C<:title>.
+Place holder value is given by hash reference like C<{title =E<gt> 'Perl'}>.
+This example is same as the following one.
+
+  my $title = 'Perl';
+  my $sql = "select * from book where title = ?";
+  my $dbh = DBI->connect(...);
+  my $sth = $dbh->prepare($sql);
+  $sth->execute($title);
+
+Named place holder is very useful because you don't care parameter order.
+
+=head2 Use of same named place holders
+
+You will use same named place holders, for example, start date and end date.
+
+  "select * from book where date > :date and date < :date"
+
+Named place holder values is given using array reference
+like C<date =E<gt>  ['2012-01-01', '2012-02-03']>.
+
+  # Use named placeholder more than once
+  my $result = $dbi->execute(
+    "select * from book where date > :date and date < :date",
+    {date => ['2012-01-01', '2012-02-03']}
+  );
+
+=head2 Suger syntax of named place holder
+
+Suger syntax is prepared because in named place holder, same names is often repeated like C<title = :title>.
+
+  # Suger syntax of place holder
+  :PLACE_HOLDER_NAME{OPERATOR}
+
+For example, C<:title{=}> is same as C<title = :title>. In other operaters the way is same.
+
+  # Suger syntax example
+  :title{like}    ->  title like :title
+  :title{<}       ->  title < :title
+  :title{>}       ->  title > :title
+
+By suger syntax, first example is rewrited to the following one.
+
+  my $result = $dbi->execute(
+    "select * from book where :title{=}",
+    {title => 'Perl'}
+  );
+
+=head2 Column name that contains table name
+
+In named place holder, column name that contains table name is right syntx.
+
+  my $result = $dbi->execute(
+    "select * from book where :book.title{=}",
+    {'book.title' => 'Perl'}
+  );
+
+=head2 execute method options
+
+C<execute> method have many options. options is set after second arguments.
+
+  $dbi->execute($sql, $param, OPTION_NAME => OPTION_VALUE, ...)
+
+C<execute> method options is explained in the following topic:
+
+[[execute method options]]
