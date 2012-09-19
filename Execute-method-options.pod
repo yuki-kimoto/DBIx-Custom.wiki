@@ -1,0 +1,232 @@
+
+=head1 execute method options
+
+[[DBIx::Custom Documents]] >
+
+=head2 C<after_build_sql> - Edit SQL
+
+you can edit SQL after SQL is build.
+
+  after_build_sql => $code_ref
+
+Exmaple:
+
+  $dbi->select(
+    table => 'book',
+    column => 'distinct(name)',
+    after_build_sql => sub {
+      my $sql = shift;
+      
+      my $new_sql = "select count(*) from ($sql) as t1";
+      
+      return $new_sql;
+    }
+  );
+
+The following SQL is executed.
+
+  select count(*) from (select distinct(name) from book) as t1;
+
+=head2 C<append> - Add statement
+
+Add some statements.
+
+  append => 'order by name'
+
+Example:
+
+  # select * from book order by name
+  $dbi->select(
+    table => 'book',
+    append => 'order by name'
+  );
+
+=head2 C<bind_type> - Bind type
+
+If inserted data is binary, you must specify data type.
+
+  # DBI
+  $sth->bind_param($pos, $value, DBI::SQL_BLOB);
+
+If you want to specify data type, use C<bind_type>.
+
+  # Bind type option
+  bind_type => {image => DBI::SQL_BLOB}
+  bind_type => [image => DBI::SQL_BLOB]
+
+C<bind_type> value is hash reference or array reference.
+
+If same value is set to multiple columns, you can use array reference as column names.
+
+  bind_type => [['image', 'audio'] => DBI::SQL_BLOB]
+
+=head2 C<filter> - Filter
+
+Filter value. Filtering is executed before the value is embdded into place holder.
+
+  # Filter option
+  filter => {title  => 'upper_case'}
+  filter => {title  => sub { uc $_[0] }}
+
+Filter format is C<{COLUMN_NAME => FILTER_NAME}>
+or C<{FILTER_NAME => FILTER_CODE_REF}>
+
+Filter name must be registered by C<register_filter> method.
+
+Same filter apply to multiple columns.
+
+  filter => [['title', 'author']  => 'upper_case']
+
+=head2 C<id> - ID
+
+Set parameter value without column name. C<primary_key> must be set.
+
+  id => 4
+  id => [4, 5]
+
+For example, C<primary_key> is set to C<[id1, id2]>, C<id => [4, 5]> is same as C<{id1 => 4, id2 => 5}>.
+
+  $dbi->execute(
+    "select * from book where id1 = :id1 and id2 = :id2",
+    {},
+    primary_key => ['id1', 'id2'],
+    id => [4, 5],
+  );
+
+Above C<execute> method is same as the following one.
+
+$dbi->execute(
+  "select * from book where id1 = :id1 and id2 = :id2",
+  {id1 => 4, id2 => 5}
+);
+
+You think C<id> option have what meaning.
+This is useful for model and C<update_or_insert> method.
+  
+  # Model
+  my $book_model
+    = $dbi->create_model(table => 'book', parimay_key => 'book_id');
+  
+  # Update
+  $book_model->update({title => 'Perl'}, id => 3);
+  
+  # Update or insert
+  $book_model->update_or_insert({title => 'Perl'}, id => 3);
+
+=head2 C<query> - Get query object
+
+Get C<DBIx::Custom::Query> object without executing SQL.
+
+  query => 1
+
+C<DBIx::Custom::Query> object is usuful when you want to see SQL and column names.
+
+  my $sql = $query->sql;
+  my $columns = $query->columns;
+
+Don't pass C<DBIx::Custom::Query> object to C<execute> method.
+This is buggy implementation and removed in nealy future.
+Use C<reuse> option to improve performance.
+
+=head2 C<primary_key> - Primary key
+
+Set primary key for C<id> option.
+
+  primary_key => 'book_id'
+  primary_key => ['book_id', 'number']
+
+Note that this is not real primary key in RDBMS.
+You must set meaningful column names.
+
+  create table book (
+    id int primary_key auto_increment,
+    book_id int not null unique
+    title varchar(100)
+  );
+
+For example, real primary key is C<id>, but
+C<primary_key> option must be set to C<book_id>.
+
+=head2 C<reuse> - Reuse queries
+
+Improve performance twice or thrid times
+when same SQL is executed repeatedly.
+Hash reference is needed to save queries.
+
+  reuse => $hash_ref
+
+Example:
+
+  my $queries = {};
+  for my $param (@params) {
+    $dbi->execute($sql, $row, reuse => $queries);
+  }
+
+You can use C<reuse> option in C<insert>, C<update>, C<delete>, or C<select> method.
+
+  my $queries = {};
+  for my $row (@rows) {
+    $dbi->insert($row, table => 'book', reuse => $queries);
+  }
+
+=head2 C<table> - Table name
+
+Set table name.
+
+  table => 'author'
+
+Usually, in C<execute> method, C<table> options is no need because SQL is directory executed.
+
+but C<table> option have some effects.
+
+If named place holder don't have full-qualified name, it is full-qualified by C<table> name,
+and parameter name is also full-qualified.
+
+  $dbi->execute("select * from book where title = :title and author = :author",
+    {title => 'Perl', author => 'Ken'}, table => 'book');
+
+Above C<execute> example is same as the following one.
+
+  $dbi->execute(
+    "select * from book where title = :book.title and author = :book.author",
+    {'book.title' => 'Perl', 'book.author' => 'Ken'});
+
+C<table> option is only needed when C<type_rule>'s C<into1> and C<intyo2> filtering is enabled.
+If named place holder and parameter name don't has full-qualified name,
+iltering don't work because C<execute> method don't know
+the column name belong to what table.
+
+=head2 C<table_alias> - Table alias
+
+Set table alias name.
+
+  table_alias => {worker => 'user'} # {ALIAS => TABLE}
+
+If table alias name is set,
+C<type_rule> method's C<into1> and C<into2> filtering enable in alias name.
+
+For this example, Filtering on C<user> table is applied to C<worker> alias.
+
+=head2 C<type_rule_off> - Disable type rule
+
+Disable C<type_rule> method's C<into1> and C<into2> filtering.
+
+  type_rule_off => 1
+
+Note that this option have no effect on C<from1> and C<from2> filtering.
+
+=head2 C<type_rule1_off> - Disable type rule 1
+
+Disable C<type_rule> method's C<into1> filtering.
+
+  type_rule1_off => 1
+
+Note that this option have no effect on C<from1> and C<from2> filtering.
+
+=head2 C<type_rule2_off> - Disable type rule 2
+
+Disable C<type_rule> method's C<into2> filtering.
+
+  type_rule2_off => 1
+
+Note that this option have no effect on C<from1> and C<from2> filtering.
