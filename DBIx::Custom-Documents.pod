@@ -18,7 +18,7 @@ This is an example.
   $dbi->update({title => 'Perl'}, table => 'book', where => {id => 1});
   
   # Delete
-  $dbi->delete(where => {id => 1}, table => 'book');
+  $dbi->delete(table => 'book', where => {id => 1});
   
   # Select
   my $rows = $dbi->select(table => 'book')->all;
