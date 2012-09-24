@@ -1,0 +1,139 @@
+=head1 Insert row
+
+[[DBIx::Custom Documents]] >
+
+Insert a row by C<insert> method.
+
+  $dbi->insert({id => 1, title => 'Perl'}, table => 'book');
+
+First argument is inserted data which is hash reference.
+Set C<table> option to table name.
+The following SQL is executed.
+
+  insert into book (id, title) values (?, ?);
+
+Coresponding values is embdded into place holders.
+
+=head2 insert method's options
+
+Insert method can use all of [[execute method options]],
+and use the following ones.
+
+=head3 C<ctime> - Created time
+
+Set the inserted time to the specified column which mean created time.
+
+  ctime => 'created_time'
+
+Default time format is C<YYYY-mm-dd HH:MM:SS>. This can be changed by C<now> attribute.
+
+Example:
+
+  $dbi->insert({title => 'Perl}, ctime => 'created_time');
+
+This is same as the following example.
+
+  use Time::Piece;
+  my $now_tp = localtime;
+  my $now = $t->strftime('%Y-%m-%d %H:%M:%S');
+  $dbi->insert({title => 'Perl', created_time => $now});
+
+If both C<ctime> and C<mtime> is set, the two times is exactly same.
+
+=head3 C<id> - ID
+
+Set parameter value without column name. C<primary_key> must be set to column names.
+
+  id => 4
+  id => [4, 5]
+
+Inserted data using C<primary_key>'s column names is created.
+
+  $dbi->insert(
+    {title => 'Perl', author => 'Ken'}
+    table => 'book',
+    primary_key => ['id1', 'id2'],
+    id => [4, 5],
+  );
+
+This is same as the following one.
+
+  $dbi->insert(
+    {id1 => 4, id2 => 5, title => 'Perl', author => 'Ken'},
+    table => 'book'
+  );
+
+=head3 C<prefix> - prefix
+
+Add some strings between C<insert> and C<into TABLE_NAME>.
+
+  prefix => 'or replace'
+
+Example:
+
+  $dbi->insert(
+    {title => 'Perl'},
+    table => 'book',
+    prefix => 'or replace'
+  );
+
+The following SQL is executed.
+
+  insert or replace into book (title) values (?);
+
+=head3 C<table> - Table name
+
+Table name.
+
+  table => 'book'
+
+=head3 C<mtime> - updated time
+
+Set the inserted time to the specified column which mean updated time.
+
+  mtime => 'updated_time'
+
+Default time format is C<YYYY-mm-dd HH:MM:SS>. This can be changed by C<now> attribute.
+
+Example:
+
+  $dbi->insert({title => 'Perl}, mtime => 'updated_time');
+
+This is same as the following example.
+
+  use Time::Piece;
+  my $now_tp = localtime;
+  my $now = $t->strftime('%Y-%m-%d %H:%M:%S');
+  $dbi->insert({title => 'Perl', updated_time => $now});
+
+If both C<ctime> and C<mtime> is set, the two times is exactly same.
+
+=head3 C<wrap> - wrapping place holder with some string
+
+Wrapping place holder with some string.
+If you want to edit place holder, use this option.
+Palce holder is replaced by the specified code reference.
+
+  wrap => {price => sub { "$_[0] + 5" }}
+
+Example:
+
+  $dbi->insert(
+    {id => 1, price => 100},
+    table => 'book',
+    wrap => {price => sub { "$_[0] + 5" }}
+  );
+
+The following SQL is executed.
+
+  insert into book (id, price) values (?, ? + 5 );
+
+=head2 Insert constant value
+
+If you insert constant value, not place holder's value, use scalar reference.
+
+  $dbi->insert({id => 1, ctime => \"now()"}, table => 'book');
+
+The following SQL is executed.
+
+  insert into book (id, ctime) values (?, now());
