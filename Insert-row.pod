@@ -128,9 +128,9 @@ The following SQL is executed.
 
   insert into book (id, price) values (?, ? + 5 );
 
-=head2 Insert constant value
+=head2 Insert row using constant value
 
-If you insert constant value, not place holder's value, use scalar reference.
+If you insert row using constant value, not place holder's value, use scalar reference.
 
   $dbi->insert({id => 1, ctime => \"now()"}, table => 'book');
 
