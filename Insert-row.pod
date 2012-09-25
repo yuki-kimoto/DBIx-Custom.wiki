@@ -29,14 +29,14 @@ Default time format is C<YYYY-mm-dd HH:MM:SS>. This can be changed by C<now> att
 
 Example:
 
-  $dbi->insert({title => 'Perl}, ctime => 'created_time');
+  $dbi->insert({title => 'Perl}, table => 'book', ctime => 'created_time');
 
 This is same as the following example.
 
   use Time::Piece;
   my $now_tp = localtime;
   my $now = $t->strftime('%Y-%m-%d %H:%M:%S');
-  $dbi->insert({title => 'Perl', created_time => $now});
+  $dbi->insert({title => 'Perl', created_time => $now}, table => 'book');
 
 If both C<ctime> and C<mtime> is set, the two times is exactly same.
 
@@ -104,7 +104,7 @@ This is same as the following example.
   use Time::Piece;
   my $now_tp = localtime;
   my $now = $t->strftime('%Y-%m-%d %H:%M:%S');
-  $dbi->insert({title => 'Perl', updated_time => $now});
+  $dbi->insert({title => 'Perl', updated_time => $now}, table => 'book');
 
 If both C<ctime> and C<mtime> is set, the two times is exactly same.
 
