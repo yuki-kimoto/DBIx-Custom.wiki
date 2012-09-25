@@ -16,7 +16,7 @@ Coresponding values is embdded into place holders.
 
 =head2 insert method's options
 
-Insert method can use all of [[execute method options]],
+C<insert> method can use all of [[execute method options]],
 and use the following ones.
 
 =head3 C<ctime> - Created time
