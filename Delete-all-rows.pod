@@ -1,0 +1,12 @@
+=head1 delete all rows
+
+[[DBIx::Custom Documents]] >
+
+Delete all rows by C<delete_all> method.
+
+  $dbi->delete_all(table => 'book');
+
+C<table> option is set to the table name.
+The following SQL is executed.
+
+  delete from book;
