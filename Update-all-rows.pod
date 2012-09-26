@@ -1,0 +1,15 @@
+=head1 update all rows
+
+[[DBIx::Custom Documents]] >
+
+Update all rows by C<update_all> method.
+
+  $dbi->update_all({title => 'Perl', author => 'Ken'}, table => 'book');
+
+First argument is updated data which is hash reference.
+C<table> opition is set to the table name.
+The following SQL is executed.
+
+  update book set title = ?, author = ?;
+
+Correspongind values is enbdded into place holder.
