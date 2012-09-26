@@ -1,0 +1,86 @@
+=head1 delete row
+
+[[DBIx::Custom Documents]] >
+
+Delete row by C<delete>.
+
+  $dbi->delete(
+    table => 'book',
+    where => {id => 1},
+  );
+
+C<table> option is set to a table name.
+C<where> option is set to a condition.
+(See [[where option detail]] to know where option usage)
+
+The following SQL is executed.
+
+  delete from book where id = ?;
+
+Corresponding values is enbdded into place holders.
+
+=head2 delete method's options
+
+C<delete> method can use all of [[execute method options]],
+and use the following ones.
+
+=head3 C<id> - ID
+
+Set parameter value without column name. C<primary_key> must be set to column names.
+
+  id => 4
+  id => [4, 5]
+
+Where condition using C<primary_key>'s column names is created.
+
+  $dbi->delete(
+     primary_key => ['id1', 'id2'],
+    id => [4, 5],
+    table => 'book',
+  );
+
+This is same as the following one.
+
+  $dbi->delete(where => {id1 => 4, id2 => 5}, table => 'book');
+
+=head3 C<prefix> - prefix
+
+Add some strings between C<select> and C<from TABLE_NAME>.
+
+  prefix => 'some'
+
+Example:
+
+  $dbi->delete(
+    table => 'book',
+    prefix => 'some',
+    where => {id => 1}
+  );
+
+The following SQL is executed.
+
+  delete some from book where id = ?;
+
+=head3 C<table> - Table name
+
+Table name.
+
+  table => 'book'
+
+=head3 C<where> - where clause
+
+Write where clause by C<where> option.
+  
+  # (1) Hash reference
+  where => {author => 'Ken', 'title' => 'Perl'}
+  
+  # (2) String
+  where => "author = 'Ken' and title = 'Perl'";
+  
+  # (3) Array reference [ Array reference, Hash reference ]
+  where => [
+    ['and', 'author = :author', 'title like :title'],
+    {author => 'Ken', title => '%Perl%'}
+  ]
+
+See [[where option detail]] to know C<where> option usage.
