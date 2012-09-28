@@ -1,6 +1,6 @@
 =head1 Count rows
 
-[DBIx::Custom Documents] >
+[[DBIx::Custom Documents]] >
 
 Count rows by C<count> method.
 
