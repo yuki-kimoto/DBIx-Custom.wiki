@@ -34,7 +34,7 @@ Set parameter value without column name. C<primary_key> must be set to column na
 Where condition using C<primary_key>'s column names is created.
 
   $dbi->delete(
-     primary_key => ['id1', 'id2'],
+    primary_key => ['id1', 'id2'],
     id => [4, 5],
     table => 'book',
   );
