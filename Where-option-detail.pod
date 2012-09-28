@@ -1,0 +1,56 @@
+=head1 where option detail
+
+[[DBIx::Custom Documents]] >
+
+C<where> option receive various format arguments.
+
+=head2 Hash reference - C<equal> and C<and> condition
+
+  where => {author => 'Ken', 'title' => 'Perl'}
+
+This is same as the following where clause.
+
+  where author = :author and title = :title
+
+"Ken" and "Perl" is embdded into named place holders(:author and :title).
+
+By using Array reference as value, you can write C<in> operator.
+
+  where => {author => ['Ken', 'Taro'], 'title' => 'Perl'}
+
+This is the following where clause.
+
+  where author in (:author, :author) and title = :title
+
+Corresponding values is embdded into place holder.
+
+=head2 String - simple where clause
+
+  where => 'title is null and author = :author'
+
+=head2 DBIx::Custom object - complex where clause
+
+  where => $where_obj
+
+L<DBIx::Custom> object is created by L<DBIx::Custom/"where"> method.
+
+  my $where = $dbi->where;
+  $where->clause(...);
+  $where->param(...);
+  my $result = $dbi->select(table => 'book', where => $where);
+
+See [[create where clause]] about L<DBIx::Custom::Where>.
+
+=head2 Array reference - Syntax suger of DBIx::Custom object
+
+  where => [
+    ['and', 'author = :author', 'title like :title'],
+    {author => 'Ken', title => '%Perl%'}
+  ];
+
+This is same as the following one.
+
+  where => $dbi->where(
+    clause => ['and', 'author = :author', 'title like :title'],
+    param => {author => 'Ken', title => '%Perl%'}
+  );
