@@ -1,0 +1,10 @@
+=head1 Count rows
+
+Count rows by C<count> method.
+
+  my $count = $dbi->count(table => 'book', where => {title => 'Perl'});
+
+Options is same as C<select> method's ones .C<column> option is set to C<count(*)> by default.
+This is same as the following C<select> method.
+
+  my $count = $dbi->select('count(*)', table => 'book', where => {title => 'Perl'})->value;
