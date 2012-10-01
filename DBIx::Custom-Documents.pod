@@ -131,9 +131,9 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110709/1313644704:title=行をフェッチする]
+=item * [[Fetch row]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20120402/1333368751:title=便利なフェッチ方法]
+=item * [[Useful fetching way]]
 
 =back
 
