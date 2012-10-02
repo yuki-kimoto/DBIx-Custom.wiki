@@ -137,15 +137,13 @@ you can use this module with any RDMBS.
 
 =back
 
-=head2 "where" clause dinamic generation
+=head2 Where clause
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110924/1320313384:title=動的なWhere句の生成]
+=item * [[How to create where clause]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110624/1311042215:title=or条件による検索]
-
-=item * [http://d.hatena.ne.jp/perlcodesample/20110204/1300165343:title=Where句で日付の範囲を指定する]
+=item * [[where clause examples]]
 
 =back
 
