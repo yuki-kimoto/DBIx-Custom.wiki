@@ -39,7 +39,7 @@ L<DBIx::Custom> object is created by L<DBIx::Custom/"where"> method.
   $where->param(...);
   my $result = $dbi->select(table => 'book', where => $where);
 
-See [[create where clause]] and [[How to create where clause]] about L<DBIx::Custom::Where>.
+See [[How to create where clause]] about L<DBIx::Custom::Where>.
 
 =head2 Array reference - Syntax suger of DBIx::Custom object
 
