@@ -83,4 +83,5 @@ Write where clause by C<where> option.
     {author => 'Ken', title => '%Perl%'}
   ]
 
-See [[where option detail]] to know C<where> option usage.
+See [[where option detail]] and [[How to create where clause]]
+to know C<where> option usage.
