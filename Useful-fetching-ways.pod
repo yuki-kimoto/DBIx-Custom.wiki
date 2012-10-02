@@ -1,0 +1,107 @@
+=head1 Usuful fetching ways
+
+[[DBIx::Custom Documents]] >
+
+L<DBIx::Custom::Result> have many useful methods.
+
+=head2 C<value> - only one value
+
+Get only one value which is first column of frist row.
+
+  my $value = $result->value;
+
+If there is no row, C<value> method return C<undef>.
+
+Example:
+
+  my $count = $dbi->select('count(*)')->value;
+
+This is same as the following example.
+
+  my $count = $dbi->select('count(*)')->fetch_one->[0];
+
+=head2 C<values> - all rows of first column
+
+Get all rows of first column. 
+
+  my $values = $result->values;
+
+Return value is array reference.
+
+Example:
+
+Get table names by MySQL C<show tables>.
+
+  my $tables = $dbi->select('show tables')->values;
+
+This is same as the following one.
+
+  my $rows =  $dbi->select('show tables')->fetch_all;
+  my $tables = [];
+  for my $row (@$rows) {
+    push @$tables, $row->[0];
+  }
+
+=head2 C<flat> - Convert rows to flatten list.
+
+Convert rows to flatten list.
+
+  my @list = $result->flat;
+
+Example:
+
+  my @list = $dbi->select(['id', 'title'])->flat;
+
+For example, table have the following rows.
+
+  id    title 
+  1     Perl
+  2     Ruby
+
+C<flat> method return the flatten list.
+
+  (1, 'Perl', 2, 'Ruby')
+
+If you put list into hash,
+you can get key-value pairs easily.
+  
+  # (1 => 'Perl', 2 => 'Ruby')
+  my %titles = $dbi->select(['id', 'title'])->flat;
+
+=head2 C<kv> - Create key-value pairs
+
+Create key-value pairs.
+
+  my $key_value = $result->kv;
+  my $key_values = $result->kv(multi => 1);
+
+Example:
+
+key is C<id> and value is hash reference
+which contains value of C<title> and C<author>.
+
+  my $books = $dbi->select(['id', 'title', 'author'])->kv;
+
+This return the following data.
+
+  {
+    1 => {title => 'Perl', author => 'Ken'},
+    2 => {title => 'Ruby', author => 'Taro'}
+  }
+
+Use C<multi> option if one key want to have multiple values.
+
+  my $books = $dbi->select(['author', 'title', 'price'])->kv(multi => 1);
+
+You get the following data.
+
+  {
+    Ken => [
+      {title => 'Perl', price => 1000},
+      {title => 'Good', price => 2000}
+    ],
+    Taro => [
+      {title => 'Ruby', price => 3000},
+      {title => 'Sky', price => 4000}
+    ]
+  }
