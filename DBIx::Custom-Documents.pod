@@ -133,7 +133,7 @@ you can use this module with any RDMBS.
 
 =item * [[Fetch row]]
 
-=item * [[Useful fetching way]]
+=item * [[Useful fetching ways]]
 
 =back
 
