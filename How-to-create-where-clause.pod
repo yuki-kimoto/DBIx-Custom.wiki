@@ -1,1 +1,173 @@
 =head1 How to create where clause
+
+[[DBIx::Custom Documents]] >
+
+L<DBIx::Custom> support dinamic creation of where clause.
+
+=head2 Basic
+
+=head3 Create L<DBIx::Custom::Where> object
+
+At first, create L<DBIx::Custom::Where> object by L<DBIx::Custom/"where"> method.
+
+  my $where = $dbi->where;
+
+L<DBIx::Custom::Where> have C<param> and C<clause> attribute.
+
+  $where->param(...);
+  $where->clause(...);
+
+L<DBIx::Custom/"select"> method's C<where> option can receive
+L<DBIx::Custom::Where> object directory.
+
+  $dbi->select(where => $where);
+
+=head3 Where clause
+
+Write where clause by C<clause> attribute
+
+  # [Operator, Condition1, Condition2, ...]
+  $where->clause(['and', 'title like :title', 'price = :price']);
+
+Argument is array reference and first element is operator.
+Operator is C<and> or C<or>.
+Elements after first element are conditions.
+condition can contain only one place holder.
+C<:title> and C<:price> are named place holder.
+See [[Execute SQL]] to know named place holder.
+
+If condition is only one, you can set C<clause> to a string.
+
+  $where->clause('title like :title');
+
+This is same as the followin one.
+
+  $where->clause(['and', 'title like :title']);
+
+=head3 Stringify where clause
+
+If you want to stringify L<DBIx::Custom::Where> object,
+you can use C<to_string> method or overided C<""> operater.
+
+  # to_string
+  my $where_clause = $where->to_string;
+
+  # ""
+  my $where_clause = "$where";
+
+The following where clause is created.
+
+  where title like :title and price = :price
+
+=head3 Dinamic creation of where clause
+
+Dinamic creation of where clause is easy.
+If only C<price> condtion is needed,
+you set C<param> attribute to hash reference
+which contain C<price> key.
+
+  $where->clause(['and', 'title like :title', 'price = :price']);
+  $where->param({price => 1900});
+
+The following where clause is created when L<DBIx::Custom::Where> is stringified.
+
+  where price = :price
+
+If only C<title> condtion is needed,
+you set C<param> attribute to hash reference
+which contain C<title> key.
+
+$where->clause(['and', 'title like :title', 'price = :price']);
+$where->param({title => 'Perl'});
+
+The following where clause is created.
+
+  where title like :title
+
+If there are neither C<price> nor C<titele>, you get empty string.
+  
+  # Empty string
+  $where->clause(['and', 'title like :title', 'price = :price']);
+  $where->param({});
+
+=head3 Column name full-qualified by table name
+
+You can use column name full-qualified by table name.
+
+  $where->clause(['and', 'book.title like :book.title', 'book.price = :book.price']);
+
+=head2 Advanced
+
+=head3 Multiple same named columns
+
+Sometimes multiple conditions in same named columns is needed .
+This is OK!
+You set C<param> value to array reference.
+
+  $where->clause(['and', 'price > :price', 'price < :price']);
+  $where->param({price => [1000, 2000]});
+
+The following where clause is created.
+
+  where price > :price and price < :price
+
+If you create where clause which contains first condtion,
+Set second element to L<DBIx::Custom::NotExists> object
+which mean value is not exist.
+you can get L<DBIx::Custom::NotExists>
+by L<DBIx::Custom/"not_exists"> method.
+
+  $where->clause(['and', 'price > :price', 'price < :price']);
+  $where->param({price => [1000, $dbi->not_exists]});
+
+The following where clause is created.
+
+  where price > :price
+
+If you create where clause which contains second condition,
+Set first element to L<DBIx::Custom::NotExists> object.
+
+  $where->clause(['and', 'price > :price', 'price < :price']);
+  $where->param({price => [$dbi->not_exists, 2000]});
+
+The following where clause is created.
+
+  where price < :price
+
+=head3 Complex condition
+
+You can write nesting complex condtion.
+
+  $where->clause(
+    [
+      'and',
+      'price = :price',
+      ['or', 'title = :title', 'title = :title', 'title = :title']
+    ]
+  );
+  $where->param({price => '1000', title => ['Perl', 'Ruby', 'Python']});
+
+The following where clause is created.
+
+  where price = :price and (title = :title or title = :title or title = :title)
+
+If nesting is complex, L<DBIx::Custom> create where clause correctly.
+
+For example, The following paramter is passed.
+
+  $where->param({price => 1900, title => ['Perl', 'Ruby']});
+
+C<title> contains only two values.
+The following where clause is created.
+
+  where price = :price and (title = :title or title = :title)
+
+=head3 Condition which don't contain named place holder
+
+You can write condition which don't contain named place holder.
+
+  $where->clause(['and', "title = 'Perl'"]);
+
+Regardless of C<param> value, where cluase contain this condtion.
+
+  where title = 'Perl'
