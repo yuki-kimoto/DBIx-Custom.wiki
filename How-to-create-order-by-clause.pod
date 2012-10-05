@@ -1,0 +1,38 @@
+=head1 How to create order by clause
+
+[[DBIx::Custom Documents]] >
+
+L<DBIx::Custom> have a feature to create C<order by> clause easily.
+you can customize column orders.
+
+At first, create L<DBIx::Custom::Order> object.
+
+  my $order = $dbi->order;
+
+Prepend columns.
+
+  $order->prepend('title', 'price desc');
+  $order->prepend('author desc');
+
+L<DBIx::Custom::Order> is stringified by C<to_string> method or overrided C<""> operater.
+  
+  # to_string method
+  my $order_str = $order->to_string;
+
+  # "" operater
+  my $order_str = "$order";
+
+The following C<order by> clause is created.
+
+  order by author desc, title, price desc
+
+Next, let's prepend same named column.
+
+  $order->prepend('price asc');
+
+C<price> is duplicate, but L<DBIx::Custom> object process this duplication properly.
+Later-prepended column name have high priority.
+
+The following C<order by> cluase is created.
+
+  order by price asc, author desc, title
