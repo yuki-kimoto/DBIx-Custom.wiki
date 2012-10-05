@@ -147,11 +147,11 @@ you can use this module with any RDMBS.
 
 =back
 
-=head2 "order by" clause dinamic generation
+=head2 Order by clause
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110928/1320416975:title=Order By句の生成]
+=item * [[How to create order by clause]]
 
 =back
 
