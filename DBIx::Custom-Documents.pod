@@ -155,13 +155,13 @@ you can use this module with any RDMBS.
 
 =back
 
-=head2 Filtering
+=head2 Filter
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110926/1320319816:title=列名によるフィルタリング]
+=item * [[Column name based filter]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110927/1320329236:title=型によるフィルタリング]
+=item * [[Column type based filter]]
 
 =back
 
