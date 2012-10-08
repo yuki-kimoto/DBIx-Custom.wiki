@@ -1,0 +1,97 @@
+=head1 Column name based filter
+
+L<DBIx::Custom> have a feature to filter query value based on column name.
+You can use filter in both sending data and receiving data.
+
+=head2 Register filter
+
+At first, you register filter by C<register_filter> method.
+Let's create Base64 filter.
+
+  use MIME::Base64 qw/encode_base64 decode_base64/;
+
+  $dbi->register_filter(
+    encode_base64 => sub { encode_base64($_[0]) },
+    decode_base64 => sub { decode_base64($_[0]) }
+  );
+
+C<encode_base64> is used when data is send to database
+to convert binary data to base64 format data.
+C<decode_base64> is used when data is receive from database
+to convert base64 format data to binary data.
+
+Note that C<register_filter> only provide the mechanism to call filter by name.
+Filter is off until C<filter> option or attribute is used.
+
+=head2 Sending filter
+
+Let's use the sending filter.
+
+For example, C<book> table have C<id> and C<image> column.
+C<image> is binary data. you want to save this binary data as base64 format.
+Use C<filter> option. this is easy.
+
+  $dbi->insert(
+    {id => 1, image => $image},
+    table => 'book',
+    filter => {image => 'encode_base64'}
+  );
+
+C<image> value is sended to database as base64 format.
+C<filter> option is also available
+in C<update>, C<delete>, C<select>, and C<execute> method.
+
+C<filter> option can receive code reference directory.
+
+  filter => {image => sub { encode_base64($_[0]) }}
+
+If you want to filter multiple column values, use array reference.
+
+  filter => [['image1', 'image2'] => 'encode_base64'}]
+
+=head2 Caution when using both C<id> option and C<filter> option
+
+In many cases C<id> option's value is simple value or string ,
+so filtering is usually no needed.
+but i write some cautions in specification.
+
+In C<insert> method, you can use the column name
+which is specified in C<primary_key> option.
+
+  $dbi->insert(
+    table => 'book',
+    id => 1,
+    primary_key => 'book_id',
+    filter => {book_id => sub { ... }}
+  );
+
+In C<update>, C<delete>, C<select>, this is a little different,
+because internally full-qualified column name is used.
+so the colun name which is specified in C<filter> option must be full-qualified column name.
+
+  $dbi->delete(
+    table => 'book',
+    id => 1,
+    primary_key => 'book_id',
+    filter => {'book.book_id' => sub { ... }}
+  );
+
+=head2 Receiving filter
+
+C<select> method return C<DBIx::Custom::Result> object.
+C<DBIx::Custom::Result> object have C<filter> attribute.
+
+Filtering is executed when row is fetched.
+
+  my $result = $dbi->select(...);
+  $result->filter({image => 'decode_base64'});
+  my $rows = $result->all;
+
+In this case, I use L<DBIx::Custom::Resut/"all">.
+but filtering is executed in all
+methods for fetching such as L<DBIx::Custom::Result/"fetch">.
+
+You can use code reference or array reference as C<filter>.
+
+  $result->filter({image => sub { decode_base64($_[0]) }});
+  $resul->filter([['image1', 'image2'] => 'decode_base64']);
