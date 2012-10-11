@@ -1,0 +1,237 @@
+=head1 Column type based filter
+
+[[DBIx::Custom Documents]] >
+
+L<DBIx::Custom> support type based filter.
+For example, if the column is date type field,
+you can automatically convert date object to database date format.
+
+For some constraints of RDMBS and L<DBI> implementation,
+type based filter is not easy to implement,
+but if you accept a little contraints,
+type based filter is very useful.
+
+=head2 Register filter
+
+At first, register filter by C<register_filter> method.
+In this case, Let's create the filter
+to convert L<Time::Piece> object to datebase date format.
+
+  use Time::Piece;
+
+  $dbi->register_filter(
+    tp_to_datetime => sub {
+      my $tp = shift;
+      
+      return '' unless defined $tp;
+      return $tp unless ref $tp;
+      return $tp->strftime('%Y-%m-%d %H:%M:%S');
+    },
+    datetime_to_tp => sub {
+      my $datetime = shift;
+      
+      return unless $datetime;
+      return localtime(Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S'))
+    }
+  );
+
+C<tp_to_datetime> is a filter to convert L<Time::Piece> ojbect to database datetime format.
+C<datetime_to_tp> is a filter to convert database datetime format to L<Time::Piece> ojbect.
+
+=head2 Type based filter
+
+Set type based filter by C<type_rule> method.
+
+  $dbi->type_rule(
+    into1 => {
+      TYPENAME => FILTER
+    },
+    into2 => {
+      TYPENAME => FILTER
+    },
+    from1 => {
+      DATATYPE => FILTER
+    },
+    from2 => {
+      DATATYPE => FILTER
+    }
+  );
+
+C<into1> and C<into2> is filters for sending data to database.
+Executed order is C<into1> -> C<into2>.
+If C<execute> method's C<filter> option is exists,
+Executed order is C<fitler> option -> C<into1> -> C<into2>.
+
+C<from1> and C<from2> is filters for receiving from database.
+Executed order is C<from1> -> C<from2>.
+If L<DBIx::Custom::Result/"filter"L> attribute is exists,
+Executed order is C<from1> -> C<from2> -> C<filter> attribute.
+
+=head2 Type name for C<into1> and C<into2>
+
+Note that type name and data type is different.
+You must specify B<type name> on C<into1> and C<into2>.
+
+Type name is generally the type name you define in C<create table> statement.
+Type name must be lower case even if type name defined by C<create table> is upper case.
+
+You can know type name by C<show_typename> method.
+
+  $dbi->show_typename('book');
+
+Type names in the table is listed.
+You can use listed type names.
+
+=head2 Data type for C<from1> and C<from2>
+
+You must specify B<data type> on C<from1> and C<from2>.
+B<data type> is internally data type.
+Data type is generally number.
+If data type is string, data type must be lower case.
+
+You can know data type by C<show_datatype>.
+
+  $dbi->show_datatype('book');
+
+Data types in the table is listed.
+You can use listed data types.
+
+=head2 Type based filter example
+
+SQLite type based filter example.
+
+  use strict;
+  use warnings;
+
+  use DBIx::Custom;
+  use Time::Piece;
+
+  my $dbi = DBIx::Custom->connect(dsn => "dbi:SQLite:dbname=:memory:");
+  $dbi->do("create table book (id, issue_datetime DATETIME)");
+  
+  # Register filters
+  $dbi->register_filter(
+    tp_to_datetime => sub {
+      my $tp = shift;
+      
+      return '' unless defined $tp;
+      return $tp unless ref $tp;
+      return $tp->strftime('%Y-%m-%d %H:%M:%S');
+    },
+    datetime_to_tp => sub {
+      my $datetime = shift;
+      
+      return unless $datetime;
+      return localtime(Time::Piece->strptime($datetime, '%Y-%m-%d %H:%M:%S'))
+    }
+  );
+  
+  # Type rule
+  $dbi->type_rule(
+      into1 => {
+          datetime => 'tp_to_datetime'
+      },
+      from1 => {
+          datetime => 'datetime_to_tp'
+      }
+  );
+  
+  # Insert
+  my $now = localtime;
+  $dbi->insert({id => 1, issue_datetime => $now}, table => 'book');
+  
+  # Fetch
+  my $result = $dbi->select(where => {id => 1}, table => 'book');
+  my $issue_datetime = $result->one->{issue_datetime};
+
+  print ref $issue_datetime;
+
+See this example. When insert is executed,
+L<Time::Piece> object is automatically converted to database datetime format.
+When fetching, database datetime format is automatically converted to
+L<Time::Piece> object.
+
+=head2 Disable type rule
+
+You can disable type rule's C<into1> and C<into2> filters
+by C<execute> method's following options.
+C<type_rule1_off> disable only C<into1> filter.
+C<type_rule2_off> disable only C<into2> filter.
+C<type_rule_off> disable C<into1> and C<into2> filters.
+
+  type_rule1_off => 1
+  type_rule2_off => 1
+  type_rule_off => 1
+
+Insert method example.
+
+  $dbi->insert({id => 1, issue_datetime => $now},
+    type_rule_off => 1, table => 'book');
+
+You can disable type rule's C<from1> and C<from2> filters
+by C<DBIx::Custom::Result>'s following methods.
+C<type_rule1_off> disable only C<from1> filter.
+C<type_rule2_off> disable only C<from2> filter.
+C<type_rule_off> disable C<from1> and C<from2> filters.
+
+  $result->type_rule1_off
+  $result->type_rule2_off
+  $result->type_rule_off
+
+If you enable filters, you can use the following methods.
+
+  $result->type_rule1_on
+  $result->type_rule2_on
+  $result->type_rule_on
+
+=head2 Implementation of type_rule
+
+=head3 Implementation of C<into1> and C<into2>
+
+C<type_rule> has the following implementation.
+C<into1> and C<into2> is filter specified when data is send to database.
+
+In fact, Filtering is executed just before parameter is bind to place holder,
+but this process don't check the column type names every time query is executed.
+If so, the process is maybe very heavy, and don't work if table name is emitted.
+
+When C<type_rule> method is executed for the first time,
+All table's type names in database is checked and saved into memory.
+
+C<execute> method execute the filter by the saved infromation.
+(Methods such as C<insert> call C<execute> method internally).
+
+I explain filtering detail by C<insert> and C<execute> example.
+
+  $dbi->insert({issue_datetime => '2010-11-10 11:34:56'}, table => 'book'});
+
+When C<type_rule> method is called, L<DBIx::Custom> memorize C<issue_datetime>
+has C<DATETIME> type name.
+
+Above insert example, C<book> is table name, C<issue_datetime> is column name,
+so filtering is executed.
+
+Next, C<execute> method.
+In the following case, filtering is not executed.
+
+  $dbi->execute("select * from book where :issue_datetime{=}",
+    {issue_datetime => '2010-11-10 11:34:56'});
+    
+Because table name is not specifed, L<DBIx::Custom>
+can't know C<issue_datetime> belong to what table.
+
+You can use full-qualified column name or C<table> option.
+to enable filter.
+
+  # Full-qualified by table name
+  $dbi->execute("select * from book where :book.issue_datetime{=}",
+    {'book.issue_datetime' => '2010-11-10 11:34:56'});
+
+  # table option
+  $dbi->execute("select * from book where :issue_datetime{=}",
+    {issue_datetime => '2010-11-10 11:34:56'}, table => 'book');
+
+=head3 Implementation of C<from1> and C<from2>
+
+C<from1> and C<from2> implementation is simple,
+because fetched columns has data type information.
