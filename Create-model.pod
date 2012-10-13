@@ -1,0 +1,32 @@
+=head1 Create model
+
+Model is useful feature to execute query easily.
+
+Create model by C<create_model>.
+
+  $dbi->create_model(table => 'book');
+
+You get created model by C<model> method using C<table> name.
+
+  my $book_model = $dbi->model('book');
+
+Model is L<DBIx::Custom::Model> object. L<DBIx::Custom::Model> has some methods,
+and can call all of L<DBIx::Custom> methods.
+
+  my $result = $book_model->select;
+
+C<create_model> method can set the following attributes,
+C<table>, C<primary_key>, C<join>, C<ctime>, C<mtime>.
+
+  $dbi->create_model(
+    table => 'book',
+    primary_key => 'id',
+    join => [
+        'left outer join company on book.company_id = company.id'
+    ],
+    ctime => 'ctime',
+    mtime => 'mtime'
+  );
+
+These attributes are used automatically
+when C<insert>, C<update>, C<delete>, C<select> methods is called from model.
