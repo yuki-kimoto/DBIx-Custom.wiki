@@ -169,11 +169,11 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110816/1318029075:title=モデルを生成する create_model]
+=item * [[Create model]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110828/1318850308:title=外部定義したモデルの取り込み include_model]
+=item * [[Include models]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110905/1319006181:title=モデルを取得する model]
+=item * [[Setup models]]
 
 =back
 
