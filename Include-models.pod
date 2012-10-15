@@ -1,0 +1,49 @@
+=head1 Include models
+
+[[DBIx::Custom Documents]] >
+
+If needed, you can include models from module files by C<include_model>.
+
+  $dbi->include_model('MyModel');
+
+C<include_model> include all models in C<MyModel> namespace.
+Note that C<MyModel.pm> is always needed.
+
+  lib / MyModel.pm
+      / MyModel / book.pm
+                / company.pm
+
+=head2 Model example
+
+=head3 MyModel
+
+C<MyModel> example. C<MyModel> generally inherits L<DBIx::Custom::Model>.
+
+  package MyModel;
+  use DBIx::Custom::Model -base;
+
+  1;
+
+C<-base> option for inheritance is inherited from L<Object::Simple>.
+
+=head3 MyModel::book
+
+C<MyModel::book> example. C<MyModel::book> generally inherits C<MyModel>.
+
+  package MyModel::book;
+  use MyModel -base;
+
+  has primary_key => 'book_id';
+  has ctime => 'created_time';
+  has mtime => 'modified_time';
+
+  has join => sub {
+    [
+      'left join company on book.company_id = company.id',
+      'left join author on book.author_id = author.id'
+    ]
+  }
+
+  1;
+
+C<has> is L<Object::Simple/"has">, which is method to define attribute.
