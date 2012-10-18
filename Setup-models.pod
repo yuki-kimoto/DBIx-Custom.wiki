@@ -1,0 +1,32 @@
+=head1 Setup model
+
+[[DBIx::Custom Documents]] >
+
+Setup model by C<setup_model> method.
+C<setup_model> method search table information
+and set L<DBIx::Custom::Model/"columns"> attributes to column names.
+
+  $dbi->setup_model;
+
+When L<DBIx::Custom::Model/"columns"> is set,
+you can create column caluse which contain all columns in the table.
+by L<DBIx::Custom::Model/"mycolumn"> method.
+
+  my $book_model = $dbi->model('book');
+  my $column_clause = $book_model->mycolumn;
+  
+The following column clause which contain all columns is created.
+
+  book.author as author,
+  book.title as title,
+  book.price as price
+
+And you can use L<DBIx::Custom/"column"> method without column names.
+
+  my $column_clause = $dbi->column('book');
+
+The following column clause which contain all columns is created.
+
+  book.author as "book.author",
+  book.title as "book.title",
+  book.price as "book.price"
