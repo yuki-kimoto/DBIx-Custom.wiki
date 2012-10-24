@@ -1,0 +1,85 @@
+=head1 Parameter mapping
+
+[[DBIx::Custom Documents]] >
+
+The parameters which is received from URL or request body
+is oftten converted to the parameters for database.
+
+L<DBIx::Custom::Mapper> object is useful.
+
+Create L<DBIx::Custom::Mapper> object by L<DBIx::Custom/"mapper">.
+
+  my $mapper = $dbi->mapper(param => $param);
+
+Parameters is hash reference.
+
+  {
+    t => 'Perl',
+    p => 1000,
+    a => 'Ken',
+    b => 'XXX'
+  }
+
+Map this parameters to new paramters by L<DBIx::Custom::Mapper/"map"> method.
+
+  my $new_param = $mapper->map(
+    t => [title => '%<value>'], # map key and value
+    p => [price => '<value>'], # map only key
+    a => [a => '%<value>%'] # map only value
+  );
+
+Usage:
+
+  OLD_KEY => [NEW_KEY => NEW_VALUE]
+
+C<E<lt>valueE<gt>> in C<NEW_VALUE> is replaced by old value.
+
+You can get the following parameters.
+
+  {
+    title => '%Perl',
+    price => 1000,
+    a => '%Ken%'
+  }
+
+Not specified key is not mapped. In this example, C<b> is not mapped.
+
+If you want to create new value flexibly, you can use sub reference.
+First argument receive old value.
+Return value is new value.
+
+  OLD_KEY => [NEW_KEY => sub { return '%' . $_[0] . '%' }]
+
+=head2 Mapping condition
+
+Default mapping condition is
+
+  # The value is defined and has length.
+  defined $value && length $value;
+
+The following parameter is mapped.
+  
+  # Mapped
+  title => 'Perl',
+
+But by default, empty string, undefined value, and the value which don't have key
+is not mapped.
+
+  # Not mapped
+  title => '',
+  title => undef
+
+If you want to change default condtion, you can use C<condition> attribute.
+C<condition> attribute can be set to sub reference
+or special values C<length>, C<defined>, C<exists>.
+
+  $mapper->condition('length'); # has length
+  $mapper->condition('defined'); # defined
+  $mapper->condition('exists'); # key exists
+  $mapper->condition(sub { defined $_[0] }); # sub reference
+
+You can set C<condtion> by each keys.
+
+  $mapper->map(
+    OLD_KEY => [NEW_KEY => NEW_VALUE, {condtion => 'defined'}],
+  );
