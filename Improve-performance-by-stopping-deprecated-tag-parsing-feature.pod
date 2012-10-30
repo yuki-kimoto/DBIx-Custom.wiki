@@ -1,0 +1,11 @@
+=head1 Improve performance by stopping deprecated tag parsing feature
+
+[[DBIx::Custom Documents]] >
+
+L<DBIx::Custom> performance is not optimized for backward-compatible until deprecated feature will be deleted in future. L<DBIx::Custom> had the tag feature, but this feature is replaced by named place holder for more performance.
+
+If you stop tag parsing feature, L<DBIx::Custom> performance is improved a little.
+
+  $ENV{DBIX_CUSTOM_TAG_PARSE} = 0;
+
+In the future, many deprecated feature will be removed and performance will be improved.
