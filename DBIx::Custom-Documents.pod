@@ -199,7 +199,7 @@ you can use this module with any RDMBS.
 
 =item * [[Speed up many insert statements]]
 
-=item * [[Improve performance by stop deprecated tag parsing feature]]
+=item * [[Improve performance by stopping deprecated tag parsing feature]]
 
 =back
 
