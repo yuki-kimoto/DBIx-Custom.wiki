@@ -1,0 +1,8 @@
+=head1 Get last executed SQL
+
+Get last executed SQL by C<last_sql>.
+
+  my $last_sql = $dbi->last_sql;
+
+This is useful for debug.
+
