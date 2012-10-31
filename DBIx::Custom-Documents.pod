@@ -203,6 +203,17 @@ you can use this module with any RDMBS.
 
 =back
 
+=head2 Debug
+
+=over 2
+
+=item * [[Get last executed SQL]]
+
+=item * -[http://d.hatena.ne.jp/perlcodesample/20110214/1303702930:title=実行されたSQLを確認する]
+
+
+=back
+
 =head2 応用的な機能
 
 =head3 SQLの生成
