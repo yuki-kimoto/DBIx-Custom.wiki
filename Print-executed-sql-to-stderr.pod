@@ -1,0 +1,10 @@
+=head1 Print executed SQL to STDERR
+
+[[DBIx::Custom Documents]] >
+
+If you want to print executed SQL to C<STDERR>,
+set C<DBIX_CUSTOM_DEBUG> environment variable to C<1>.
+
+  $ENV{DBIX_CUSTOM_DEBUG} = 1
+
+Executed SQL and binding values is printed to C<STDERR>.
