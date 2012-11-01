@@ -209,8 +209,7 @@ you can use this module with any RDMBS.
 
 =item * [[Get last executed SQL]]
 
-=item * -[http://d.hatena.ne.jp/perlcodesample/20110214/1303702930:title=実行されたSQLを確認する]
-
+=item * [[Print executed SQL to STDERR]]
 
 =back
 
