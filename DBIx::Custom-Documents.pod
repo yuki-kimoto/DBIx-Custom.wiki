@@ -213,13 +213,13 @@ you can use this module with any RDMBS.
 
 =back
 
-=head2 応用的な機能
+=head2 Advanced
 
-=head3 SQLの生成
+=head3 Generate SQL
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110812/1317786773:title=select文で利用する列名を簡単に生成する column]
+=item * [[Generate column clause easily]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110826/1318632897:title=insert文の中のvaluesの部分を動的に生成する values_clause]
 
@@ -234,7 +234,7 @@ you can use this module with any RDMBS.
 
 =back
 
-=head3 テーブルと列の情報
+=head3 Table and column information
 
 =over 2
 
@@ -258,7 +258,7 @@ you can use this module with any RDMBS.
 
 =back
 
-=head3 ユーティリティ
+=head3 Utility
 
 =over 2
 
@@ -270,7 +270,7 @@ you can use this module with any RDMBS.
 
 =back
 
-=head2 サンプル
+=head2 Example
 
 =over 2
 
