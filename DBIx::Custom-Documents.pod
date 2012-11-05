@@ -219,7 +219,7 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [[Generate column clause easily]]
+=item * [[Create column clause easily]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110826/1318632897:title=insert文の中のvaluesの部分を動的に生成する values_clause]
 
