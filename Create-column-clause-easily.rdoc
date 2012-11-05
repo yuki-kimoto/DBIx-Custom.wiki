@@ -1,0 +1,21 @@
+=head1 Create column clause easily
+
+[[DBIx::Custom Documents]] >
+
+Create column clause easily by C<column> method.
+
+  my $column = $dbi->column(book => [qw/author title/]);
+
+The following column clause is created.
+
+  "book"."author" as "book.author", "book"."title" as "book.title"
+
+C<column> method is useful to reduce duplication.
+
+you can change separator in column alias.
+
+  $dbi->separator('-');
+
+The following column clause is created.
+
+  "book"."author" as "book-author", "book"."title" as "book-title"
