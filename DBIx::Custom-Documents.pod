@@ -221,7 +221,7 @@ you can use this module with any RDMBS.
 
 =item * [[Create column clause easily]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110826/1318632897:title=insert文の中のvaluesの部分を動的に生成する values_clause]
+=item * [[Create values clause in insert statement]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110815/1317967361:title=update文で値を代入する部分を動的に生成する]
 
