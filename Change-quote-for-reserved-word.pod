@@ -1,0 +1,35 @@
+=head1 Change quote for reserved word
+
+[[DBIx::Custom]] >
+
+Change quote for reserved word by C<quote> attribute.
+
+  $dbi->quote('"');
+  $dbi->quote('[]');
+
+Quote is a char like C<"> or a pair(C<[]>).
+
+Quote default is automatically set corresponding to RDBMS.
+
+  [RDBMS]                           [quote value]
+  MySQL                             `
+
+  ODBC
+  (Microsoft SQL Server or Access)  []
+
+  Others                            "
+
+Table name and column name is automatically quoted by C<quote> attribute.
+
+For example, you execute the following SQL on C<MySQL>.
+
+  $dbi->select(
+    table => 'book',
+    column => [
+        {book => ['author']}
+    ]
+  );
+
+The following SQL is executed.
+
+  select book.author as `book.author` from `book`;
