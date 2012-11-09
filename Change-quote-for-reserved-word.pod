@@ -1,6 +1,6 @@
 =head1 Change quote for reserved word
 
-[[DBIx::Custom]] >
+[[DBIx::Custom Documents]] >
 
 Change quote for reserved word by C<quote> attribute.
 
