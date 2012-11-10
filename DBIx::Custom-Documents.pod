@@ -227,9 +227,7 @@ you can use this module with any RDMBS.
 
 =item * [[Change quote for reserved word]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110801/1317036702:title=テーブル名と列名の区切り文字を変更する separator]
-
-=item * [http://d.hatena.ne.jp/perlcodesample/20110902/1319005193:title=like演算子のための値を生成する like_value]
+=item * [[Change separator between table name and column name]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110923/1320306691:title=現在時刻を生成するサブルーチンの登録 now]
 
