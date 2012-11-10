@@ -1,0 +1,35 @@
+=head1 Change separator between table name and column name
+
+[[DBIx::Custom Documents]] >
+
+Change separator between table name and column name by C<separator> attribute.
+
+  $dbi->separator('-');
+
+Default separator is C<.>.
+
+=head2 Effect to C<column> method
+
+C<separator> is used by C<column> method.
+
+  my $column = $dbi->column(book => [qw/title author/]);
+
+Column alias in return value have the C<TABLE-COLUMN> format.
+
+  "book"."title" as "book-title", "book"."author" as "book-author"
+
+=head2 Effect ot C<column> option in C<select> method
+
+When you use hash reference in C<select> method's C<column> option,
+C<separator> is used in column alias.
+
+  my $result = $dbi->select(
+    table => 'book',
+    column => [
+      {book => [qw/title author/]}
+    ]
+  );
+
+The following SQL is executed.
+
+  select "book"."title" as "book-title", "book"."author" as "book-author" from "book"
