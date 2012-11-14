@@ -229,7 +229,7 @@ you can use this module with any RDMBS.
 
 =item * [[Change separator between table name and column name]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110923/1320306691:title=現在時刻を生成するサブルーチンの登録 now]
+=item * [[Register subroutine to create current time]]
 
 =back
 
