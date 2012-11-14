@@ -15,7 +15,7 @@ Register subroutine to create time by C<new> attribute.
 
 By default, this subroutine return the time which has the format like C<2011-10-14 05:05:27> 
 
-This current time is used by C<insert> method's C<created_at> option and C<update> method's C<updated_at> option and C<updated_at> option.
+This current time is used by C<insert> method's C<ctime> option and C<mtime> option and C<update> method's C<mtime> option.
 
 You can use database function using scalar reference.
 
