@@ -1,5 +1,7 @@
 =head1 Get column information
 
+[[DBIx::Custom Documents]] >
+
 Get all column information by C<get_column_info>
 
   my $column_infos = $dbi->get_column_info(exclude_table => qr/^system_/);
