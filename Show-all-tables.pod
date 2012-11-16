@@ -1,0 +1,7 @@
+=head1 Show all tables
+
+[[DBIx::Custom Documents]] >
+
+Show all tables by C<show_tables>.
+
+  $dbi->show_tables;
