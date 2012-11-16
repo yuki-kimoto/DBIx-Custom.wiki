@@ -237,11 +237,11 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110911/1319008159:title=すべてのテーブルを表示する show_tables]
+=item * [[Show all tables]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110825/1318591639:title=テーブルの情報を取得する get_table_info]
+=item * [[Get table information]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110824/1318591588:title=列の情報を取得する get_column_info]
+=item * [[Get column information]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110805/1317195340:title=データベースの列の情報を設定する user_column_info]
 
@@ -249,9 +249,9 @@ you can use this module with any RDMBS.
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110910/1319008051:title=指定したテーブルのすべての列のデータタイプを表示する show_datatype]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110810/1317638296:title=タイプ名の一覧の取得 available_typename]
+=item * [[Get type name list]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110807/1317348255:title=データタイプの一覧の取得 available_datatype]
+=item * [[Get data type list]]
 
 =item * [http://d.hatena.ne.jp/perlcodesample/20110804/1317125191:title=検索するテーブルから特定のテーブルを除外する exclude_table]
 
@@ -261,18 +261,10 @@ you can use this module with any RDMBS.
 
 =over 2
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110904/1319005796:title=ヘルパーメソッドを登録する helper]
+=item * [[Register helper method]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110903/1319005554:title=パラメーターをマージする merge_param]
+=item * [[Merge parameters]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110907/1319006732:title=DBIx::Customオブジェクトを生成する new]
-
-=back
-
-=head2 Example
-
-=over 2
-
-=item * [http://d.hatena.ne.jp/perlcodesample/20110620/1310369955:title=テーブルの存在を確認する]
+=item * [[Create DBIx::Custom object]]
 
 =back
