@@ -1,0 +1,7 @@
+=head1 Get column information
+
+Get all column information by C<get_column_info>
+
+  my $column_infos = $dbi->get_column_info(exclude_table => qr/^system_/);
+
+You can specify excluded table using regex by C<exclude_table> option.
