@@ -1,0 +1,9 @@
+=head1 Get table information
+
+[[DBIx::Custom Documents]] >
+
+Get table information by C<get_table_info> method.
+
+  my $table_infos = $dbi->get_table_info(exclude => qr/^system_/);
+
+you can specify excluded tables using regex by C<exclude> option.
