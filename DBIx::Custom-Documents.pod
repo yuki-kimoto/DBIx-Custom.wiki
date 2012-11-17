@@ -243,17 +243,17 @@ you can use this module with any RDMBS.
 
 =item * [[Get column information]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110805/1317195340:title=データベースの列の情報を設定する user_column_info]
+=item * [[Set column information for user]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110912/1319008343:title=テーブルを指定してすべての列のタイプ名を表示する show_typename]
+=item * [[Show type name from table name]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110910/1319008051:title=指定したテーブルのすべての列のデータタイプを表示する show_datatype]
+=item * [[Show data type from table name]]
 
 =item * [[Get type name list]]
 
 =item * [[Get data type list]]
 
-=item * [http://d.hatena.ne.jp/perlcodesample/20110804/1317125191:title=検索するテーブルから特定のテーブルを除外する exclude_table]
+=item * [[Exclude tables from searched tables]]
 
 =back
 
