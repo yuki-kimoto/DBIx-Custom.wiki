@@ -245,7 +245,7 @@ you can use this module with any RDMBS.
 
 =item * [[Get column information]]
 
-=item * [[Get table information in order]]
+=item * [[Get column information in order]]
 
 =item * [[Set column information for user]]
 
