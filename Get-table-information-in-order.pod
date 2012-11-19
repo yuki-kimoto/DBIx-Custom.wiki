@@ -1,0 +1,31 @@
+=head1 Get table information in order
+
+[[DBIx::Custom Documents]] >
+
+Get table information in order by C<each_table>.
+
+  $dbi->each_table(
+    sub {
+      my ($dbi, $table, $table_info) = @_;
+        
+      my $table_name = $table_info->{TABLE_NAME};
+    }
+  );
+
+C<each_table> method iterate all table information in database.
+C<each_table> argument is sub reference to process each table information.
+Subroutine first argument is L<DBIx::Custom> object,
+second argument is table name,
+third argument is table information.
+
+=head2 Improve C<each_table> performance
+
+C<each_table> method is slow. If many system table exists in database, this method is very slow.
+
+If C<user_table_info> is set, C<each_table> use this information as table information.
+This is very fast.
+You can set C<user_table_info> to the information got by C<get_table_info>.
+
+  my $table_infos = $dbi->get_table_info(exclude => qr/^system_/);
+  $dbi->user_table_info($table_info);
+  $dbi->each_table(sub { ... });
