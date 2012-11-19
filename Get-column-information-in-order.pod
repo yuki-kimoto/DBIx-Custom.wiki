@@ -1,0 +1,40 @@
+=head1 Get column information in order
+
+[[DBIx::Custom Documents]] >
+
+Get all column information in order by C<each_column> method.
+
+  $dbi->each_column(
+    sub {
+      my ($dbi, $table, $column, $column_info) = @_;
+      
+      my $type = $column_info->{TYPE_NAME};
+      
+      if ($type eq 'DATE') {
+          # ...
+      }
+    }
+  );
+
+C<each_column> method iterate all column information.
+C<each_column> argument is sub reference to process each column information.
+Subroutine first argument is L<DBIx::Custom> reference,
+second argument is table name,
+third argument is column name,
+fourth argument is column information.
+
+=head2 Improve C<each_column> performance
+
+C<each_column> method is slow.
+If many table exists in database, this method is very slow.
+
+If C<user_column_info> is set, C<each_column> use this as column information.
+This is very fast.
+You can set C<user_column_info> to column information got by C<each_column>.
+
+  my $column_infos = $dbi->get_column_info(exclude_table => qr/^system_/);
+  $dbi->user_column_info($column_info);
+  $dbi->each_column(sub { ... });
+
+C<setup_model> method and C<type_rule> call C<each_column> method internally,
+so these methods performance is also improved.
