@@ -1,0 +1,24 @@
+=head1 Set column information for user
+
+[[DBIx::Custom Documents]] >
+
+you use usually C<each_column> or C<get_column_info> method to get column information.
+but If database has many system tables,
+this is very slow, because all information is accessed all time.
+
+If you set C<user_column_info> to the data got by C<get_column_info> method,
+C<each_column> method become very fast
+because C<each_column> method see this data.
+
+  my $user_column_info = $dbi->get_column_info(exclude => qr/system_/);
+  $dbi->user_column_info($user_column_info)
+
+C<type_rule> and C<setup_model> method also become very fast
+because these methods use C<each_column> internally.
+
+Column information has the following data structure.
+
+  [
+    {table => 'book', column => 'title', info => {...}},
+    {table => 'author', column => 'name', info => {...}}
+  ]
