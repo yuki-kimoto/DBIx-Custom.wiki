@@ -1,0 +1,12 @@
+=head1 Get list of type names
+
+[[DBIx::Custom Documents]] >
+
+Get list of type names by C<available_typename> method.
+
+  print $dbi->available_typename;
+
+Note that these type names are almost same as the type name in C<create table> statement,
+but these type names are not exact-match.
+
+If you know correct type name, you use C<show_typename> method.
