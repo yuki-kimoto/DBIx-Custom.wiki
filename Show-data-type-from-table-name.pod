@@ -1,0 +1,16 @@
+=head1 Show data type from table name
+
+[[DBIx::Custom Documents]] >
+
+Show all column's data type in table by C<show_datatype> method.
+
+  $dbi->show_datatype($table);
+
+First row is table name.
+Rows after first row are column name and data type.
+
+  book
+  title: 5
+  issue_date: 91
+
+These data types is used by C<type_rule> method's C<from1> and C<from2>.
