@@ -1,0 +1,21 @@
+=head1 Get list of data type
+
+[[DBIx::Custom Documents]] >
+
+Get list of data types in database by C<available_datatype> method.
+
+  print $dbi->available_datatype;
+
+These data type is got by the following logic.
+
+  for my $i (-1000 .. 1000) {
+    $dbh->type_info($i);
+    my $data_type = $type_info->{DATA_TYPE};
+  }
+
+Note that these values are similar as C<TYPE> attribute of statement handle,
+but these values are not exactly-match.
+
+  $sth->{TYPE}
+
+If you know correct data type, you use C<show_datatype> method.
