@@ -1,0 +1,16 @@
+=head1 Show type name from table name
+
+[[DBIx::Custom Documents]] >
+
+Show all column's type names in table by C<show_typename>.
+
+  $dbi->show_typename($table);
+
+First row is table name.
+Rows after first column are column name and type name.
+
+  book
+  title: varchar
+  issue_date: date
+
+these type names is used by C<type_rule> method's C<into1> and C<into2>
