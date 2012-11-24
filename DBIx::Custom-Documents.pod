@@ -257,18 +257,4 @@ you can use this module with any RDMBS.
 
 =item * [[Get data type list]]
 
-=item * [[Exclude tables from searched tables]]
-
-=back
-
-=head3 Utility
-
-=over 2
-
-=item * [[Register helper method]]
-
-=item * [[Merge parameters]]
-
-=item * [[Create DBIx::Custom object]]
-
 =back
