@@ -1,9 +1,5 @@
 h1. DBIx::Custom Wiki
 
-h2. CPAN
-
-* "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBI extension to execute insert, update, delete, and select easily
-
 h2. Documents
 
 * [[DBIx::Custom Documents]]
@@ -11,6 +7,10 @@ h2. Documents
 h2. API References
 
 * "API References":http://search.cpan.org/~kimoto/DBIx-Custom/
+
+h2. CPAN
+
+* "DBIx::Custom":http://search.cpan.org/~kimoto/DBIx-Custom/lib/DBIx/Custom.pm - DBI extension to execute insert, update, delete, and select easily
 
 h2. Examples
 
