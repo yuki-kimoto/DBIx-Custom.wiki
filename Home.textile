@@ -8,13 +8,6 @@ h2. Documents
 
 * [[DBIx::Custom Documents]]
 
-h2. Guide
-
-This will be moved to [[DBIx::Custom Documents]].
-
-* [[DBIx::Custom Guide]] - Guide(old and incomplete)
-* [[DBIx::Custom::Guides]] - Guildes(new and incomplete)
-
 h2. API References
 
 * "API References":http://search.cpan.org/~kimoto/DBIx-Custom/
