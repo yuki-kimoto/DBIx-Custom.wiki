@@ -258,3 +258,7 @@ you can use this module with any RDMBS.
 =item * [[Get data type list]]
 
 =back
+
+=head2 Web site
+
+L<DBIx::Custom - Perl O/R Mapper|http://dbix-custom.hateblo.jp>
