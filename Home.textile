@@ -29,4 +29,4 @@ h2. Examples
 
 h2. Web site
 
-"DBIx::Custom - Perl O/R Mapper":http://dbix-custom.hateblo.jp
+"DBIx::Custom - Perl O/R Mapper... 404 Not Found":http://dbix-custom.hateblo.jp
