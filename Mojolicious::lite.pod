@@ -1,6 +1,6 @@
 =head1 Mojolicious::Lite
 
-Iy you use Mojolicious::Lite with DBIx::Custom, it is good to create DBIx::Custom object in attr() method,
+If you use Mojolicious::Lite with DBIx::Custom, it is good to create DBIx::Custom object in attr() method,
 because in application deployment hypnotoad preforking web server can work. 
 
 
